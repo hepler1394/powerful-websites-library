@@ -1,4 +1,4 @@
-const CACHE_NAME = 'webslib-v10';
+const CACHE_NAME = 'webslib-v11';
 const STATIC_ASSETS = [
   '/',
   '/manifest.json',
@@ -17,10 +17,12 @@ const STATIC_ASSETS = [
   '/data-extra-12.js?v=1',
   '/data-extra-13.js?v=1',
   '/data-extra-14.js?v=1',
+  '/data-extra-15.js?v=1',
+  '/data-extra-16.js?v=1',
   '/merge-categories.js?v=9',
   '/access-map.js?v=1',
   '/catalog-audit.js?v=3',
-  '/reference-desk.js?v=10',
+  '/reference-desk.js?v=11',
   '/assets/observatory-poster.jpg',
   '/icon-192.png',
   '/icon-512.png'

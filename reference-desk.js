@@ -9,6 +9,7 @@
     { id: 'ai-assistants', name: 'AI Assistants & Agents', sites: [] },
     { id: 'ai-creative', name: 'AI Image, Video & Audio', sites: [] },
     { id: 'ai-general', name: 'General AI Tools', sites: [] },
+    { id: 'console-modding', name: 'Console Modding & Hacks', sites: [] },
     { id: 'writing-research', name: 'Writing & Research', sites: [] },
     { id: 'design-media', name: 'Design & Media', sites: [] },
     { id: 'developer', name: 'Developer Tools', sites: [] },
@@ -19,6 +20,7 @@
     { id: 'money-career', name: 'Money & Career', sites: [] },
     { id: 'pirate-library', name: 'Pirate Library', sites: [] },
     { id: 'entertainment', name: 'Games, Movies & Streaming', sites: [] },
+    { id: 'youtube-tools', name: 'YouTube & Video Tools', sites: [] },
     { id: 'more', name: 'Everyday & Unusual', sites: [] }
   ];
   var allSites = [];
@@ -47,6 +49,8 @@
     var key = normalize((category.id || '') + ' ' + (category.name || ''));
     var id = 'more';
     if (category.group && groupById(category.group)) id = category.group;
+    else if (/console mod|homebrew|jailbreak/.test(key)) id = 'console-modding';
+    else if (/youtube/.test(key)) id = 'youtube-tools';
     else if (category.id === 'free-no-signups') id = 'design-media';
     else if (category.id === 'free-tools') id = 'productivity';
     else if (/coding|developer|backend|infra|dev tools|ui components/.test(key)) id = 'developer';
@@ -71,6 +75,8 @@
       var name = normalize(site.n); var target = group;
       if (name === 'squoosh') target = groupById('design-media');
       else if (name === 'kroki' || name === 'tableconvert') target = groupById('developer');
+      else if (/^(dolphin emulator|pcsx2|rpcs3|ppsspp|duckstation|mgba|snes9x|desmume|retroarch|vimm s lair|emulatorjs|cemu|cemu wii u emulator|shadps4|shadps4 emulator|ryujinx|ryubing|azahar|emudeck|retro game corps|romhack plaza|consolemods wiki)$/.test(name)) target = groupById('console-modding');
+      else if (/^(sponsorblock|unhook|yt dlp|freetube|newpipe|pipepipe|libretube|smarttube|grayjay|invidious|revanced|dearrow|return youtube dislike|stacher|parabolic|pinchflat|tubearchivist|youglish)$/.test(name)) target = groupById('youtube-tools');
       target.sites.push(site);
     });
   });
@@ -85,7 +91,16 @@
     });
   }
   var categories = filingGroups.filter(function (group) { return group.sites.length; });
-  categories.forEach(function (category) { category.sites.sort(function (a, b) { return String(a.n || '').localeCompare(String(b.n || ''), undefined, { sensitivity: 'base' }); }); });
+  categories.forEach(function (category) {
+    var byKey = new Map();
+    category.sites.forEach(function (raw) {
+      var key = urlKey(raw.u);
+      if (!key) return;
+      var prev = byKey.get(key);
+      if (!prev || (raw.k && !prev.k) || (raw.s === 'Checked Oct 2026' && prev.s !== 'Checked Oct 2026')) byKey.set(key, raw);
+    });
+    category.sites = Array.from(byKey.values()).sort(function (a, b) { return String(a.n || '').localeCompare(String(b.n || ''), undefined, { sensitivity: 'base' }); });
+  });
   categories.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
   categories.forEach(function (category) {
     category.sites.forEach(function (raw) {
@@ -122,9 +137,9 @@
     '<div class="pw-stage" id="pw-main"><div class="pw-stage__content">',
       '<p class="pw-kicker">The living index of the useful web</p>',
       '<h1 class="pw-title"><span>Don\'t browse.</span><span data-text="Bend the web.">Bend the web.</span></h1>',
-      '<p class="pw-deck">More than 1,200 useful websites, each with a plain description and its real limits. Type the job you need done, or pick a category.</p>',
+      '<p class="pw-deck">More than 1,300 useful websites, each with a plain description and its real limits. Type the job you need done, or pick a category.</p>',
       '<form class="pw-search" id="pw-search" role="search"><div class="pw-search__frame"><span class="pw-search__glyph" aria-hidden="true">⌕</span><input id="pw-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="What do you need to do?" aria-label="Search more than one thousand useful websites"><button class="pw-search__submit" type="submit">Find it</button></div><div class="pw-search__under"><span>Press / anywhere to focus</span><span class="pw-search__live" id="pw-search-live" aria-live="polite">Type to search</span></div>',
-      '<div class="pw-trails" aria-label="Fast searches"><button type="button" class="pw-trail--open" id="pw-trail-open">No login needed</button><button type="button" data-query="pdf">Repair a PDF</button><button type="button" data-query="image editor">Make an image</button><button type="button" data-query="privacy security">Check privacy</button></div></form>',
+      '<div class="pw-trails" aria-label="Fast searches"><button type="button" class="pw-trail--open" id="pw-trail-open">No login needed</button><button type="button" data-query="console modding">Console modding</button><button type="button" data-query="youtube">YouTube tools</button><button type="button" data-query="pdf">Repair a PDF</button></div></form>',
     '</div></div>',
     '<aside class="pw-feature" id="pw-feature"><div class="pw-feature__label"><span>No login, just open it</span><span class="pw-feature__index" id="pw-feature-index">01 / 06</span></div><a class="pw-feature__name" id="pw-feature-name" target="_blank" rel="noopener noreferrer"></a><p class="pw-feature__meta" id="pw-feature-meta"></p></aside>',
     '<footer class="pw-dock"><span class="pw-dock__label">Categories</span><div class="pw-category-rail" id="pw-category-rail" aria-label="Website categories"></div><button class="pw-dock__action" id="pw-random" type="button">Random site</button></footer>',
