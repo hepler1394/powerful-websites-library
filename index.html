@@ -717,13 +717,15 @@
   <script src="data-extra-14.js?v=1"></script>
   <script src="data-extra-15.js?v=1"></script>
   <script src="data-extra-16.js?v=1"></script>
-  <script src="merge-categories.js?v=9"></script>
+  <script src="merge-categories.js?v=10"></script>
   <script src="access-map.js?v=1"></script>
   <script src="catalog-audit.js?v=3"></script>
-  <script src="reference-desk.js?v=11"></script>
+  <script src="reference-desk.js?v=12"></script>
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+      var refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () { if (!refreshing) { refreshing = true; location.reload(); } });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').then(function (reg) { reg.update(); }).catch(function () {}); });
     }
   </script>
 </body>

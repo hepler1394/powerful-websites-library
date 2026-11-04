@@ -182,16 +182,36 @@
     // clean text. (Real SVG category icons could be re-introduced later.)
     DATA.forEach(function (cat) { cat.icon = ''; });
 
-    // ─── Step 4: Global URL dedup — first occurrence wins ───
-    var seenUrls = new Set();
+    // ─── Step 4: Global URL dedup — console-modding/youtube-tools & fresher entries win ───
+    var seenByKey = new Map();
     var dupCount = 0;
     DATA.forEach(function (cat) {
         if (!cat.sites) return;
+        var isPriorityCat = cat.group === 'console-modding' || cat.group === 'youtube-tools';
         cat.sites = cat.sites.filter(function (site) {
             if (!site || !site.u) return false;
-            var key = String(site.u).replace(/\/+$/, '').toLowerCase();
-            if (seenUrls.has(key)) { dupCount++; return false; }
-            seenUrls.add(key);
+            var key = String(site.u).replace(/^https?:\/\/(www\.)?/i, '').replace(/\/+$/, '').toLowerCase();
+            var prev = seenByKey.get(key);
+            if (prev) {
+                dupCount++;
+                if (site.k && !prev.site.k) prev.site.k = site.k;
+                if (site.s === 'Checked Oct 2026') {
+                    prev.site.n = site.n || prev.site.n;
+                    prev.site.d = site.d || prev.site.d;
+                    prev.site.l = site.l || prev.site.l;
+                    prev.site.s = site.s;
+                    prev.site.a = site.a || prev.site.a;
+                    prev.site.k = site.k || prev.site.k;
+                }
+                if (isPriorityCat && prev.cat !== cat) {
+                    var idx = prev.cat.sites.indexOf(prev.site);
+                    if (idx !== -1) prev.cat.sites.splice(idx, 1);
+                    seenByKey.set(key, { site: site, cat: cat });
+                    return true;
+                }
+                return false;
+            }
+            seenByKey.set(key, { site: site, cat: cat });
             return true;
         });
     });

@@ -90,6 +90,24 @@
       filedUrls.add(key);
     });
   }
+  var PINNED_SITES = {
+    'console-modding': [
+      'Wii Hacks Guide',
+      'Wii U Hacks Guide',
+      'PPPwn (PS4 11.00 Exploit)',
+      'GoldHEN (PS4 Homebrew Enabler)',
+      'NH Switch Guide',
+      'SwitchBrew Wiki (Switch 1 & Switch 2)'
+    ],
+    'youtube-tools': [
+      'Modded Warfare (YouTube)',
+      'MrMario2011 (YouTube)',
+      'Blaine Locklair (YouTube)',
+      'ReVanced',
+      'SmartTube',
+      'yt-dlp'
+    ]
+  };
   var categories = filingGroups.filter(function (group) { return group.sites.length; });
   categories.forEach(function (category) {
     var byKey = new Map();
@@ -99,9 +117,21 @@
       var prev = byKey.get(key);
       if (!prev || (raw.k && !prev.k) || (raw.s === 'Checked Oct 2026' && prev.s !== 'Checked Oct 2026')) byKey.set(key, raw);
     });
-    category.sites = Array.from(byKey.values()).sort(function (a, b) { return String(a.n || '').localeCompare(String(b.n || ''), undefined, { sensitivity: 'base' }); });
+    var pinned = PINNED_SITES[category.id] || [];
+    category.sites = Array.from(byKey.values()).sort(function (a, b) {
+      var pa = pinned.indexOf(a.n);
+      var pb = pinned.indexOf(b.n);
+      if (pa !== -1 || pb !== -1) return (pa === -1 ? 999 : pa) - (pb === -1 ? 999 : pb);
+      return String(a.n || '').localeCompare(String(b.n || ''), undefined, { sensitivity: 'base' });
+    });
   });
-  categories.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
+  var TOP_GROUPS = ['console-modding', 'youtube-tools'];
+  categories.sort(function (a, b) {
+    var ta = TOP_GROUPS.indexOf(a.id);
+    var tb = TOP_GROUPS.indexOf(b.id);
+    if (ta !== -1 || tb !== -1) return (ta === -1 ? 999 : ta) - (tb === -1 ? 999 : tb);
+    return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+  });
   categories.forEach(function (category) {
     category.sites.forEach(function (raw) {
       var url = cleanUrl(raw.u); var key = urlKey(url);
@@ -132,21 +162,21 @@
     '<header class="pw-header">',
       '<a class="pw-brand" href="./" aria-label="Powerful Websites home"><span class="pw-brand__pulse"></span><span class="pw-brand__name">Powerful Websites</span></a>',
       '<div class="pw-header__readout"><span id="pw-total">0</span> sites / <span id="pw-open-count">0</span> with no login / no paid placement</div>',
-      '<nav class="pw-nav" aria-label="Primary"><a href="#pw-directory">Directory</a><button id="pw-motion" type="button" aria-pressed="false">Motion on</button><button id="pw-browse" type="button">Browse cards</button><button id="pw-saved" type="button">Saved <span class="pw-nav__count" id="pw-saved-count">0</span></button></nav>',
+      '<nav class="pw-nav" aria-label="Primary"><a href="#pw-directory">Directory</a><a href="youtube.html">YouTube &amp; Mods</a><button id="pw-motion" type="button" aria-pressed="false">Motion on</button><button id="pw-browse" type="button">Browse cards</button><button id="pw-saved" type="button">Saved <span class="pw-nav__count" id="pw-saved-count">0</span></button></nav>',
     '</header>',
     '<div class="pw-stage" id="pw-main"><div class="pw-stage__content">',
       '<p class="pw-kicker">The living index of the useful web</p>',
       '<h1 class="pw-title"><span>Don\'t browse.</span><span data-text="Bend the web.">Bend the web.</span></h1>',
       '<p class="pw-deck">More than 1,300 useful websites, each with a plain description and its real limits. Type the job you need done, or pick a category.</p>',
       '<form class="pw-search" id="pw-search" role="search"><div class="pw-search__frame"><span class="pw-search__glyph" aria-hidden="true">⌕</span><input id="pw-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="What do you need to do?" aria-label="Search more than one thousand useful websites"><button class="pw-search__submit" type="submit">Find it</button></div><div class="pw-search__under"><span>Press / anywhere to focus</span><span class="pw-search__live" id="pw-search-live" aria-live="polite">Type to search</span></div>',
-      '<div class="pw-trails" aria-label="Fast searches"><button type="button" class="pw-trail--open" id="pw-trail-open">No login needed</button><button type="button" data-query="console modding">Console modding</button><button type="button" data-query="youtube">YouTube tools</button><button type="button" data-query="pdf">Repair a PDF</button></div></form>',
+      '<div class="pw-trails" aria-label="Fast searches"><a class="pw-trail--open" href="youtube.html" style="display:inline-flex;align-items:center;padding:7px 10px;border:1px solid var(--pw-acid);color:var(--pw-acid);background:rgba(5,6,5,.42);font:600 10px/1 var(--pw-mono);text-decoration:none;text-transform:uppercase">YouTube &amp; Mods Hub ↗</a><button type="button" data-query="wii">Wii &amp; Wii U mods</button><button type="button" data-query="ps4">PS4 hacked</button><button type="button" data-query="switch">Switch 1 &amp; 2</button><button type="button" id="pw-trail-open">No login needed</button></div></form>',
     '</div></div>',
     '<aside class="pw-feature" id="pw-feature"><div class="pw-feature__label"><span>No login, just open it</span><span class="pw-feature__index" id="pw-feature-index">01 / 06</span></div><a class="pw-feature__name" id="pw-feature-name" target="_blank" rel="noopener noreferrer"></a><p class="pw-feature__meta" id="pw-feature-meta"></p></aside>',
     '<footer class="pw-dock"><span class="pw-dock__label">Categories</span><div class="pw-category-rail" id="pw-category-rail" aria-label="Website categories"></div><button class="pw-dock__action" id="pw-random" type="button">Random site</button></footer>',
     '</section>',
     '<main class="pw-discovery" id="pw-discover">',
       '<section class="pw-directory pw-directory--primary pw-reveal" id="pw-directory" aria-labelledby="pw-directory-title"><header class="pw-directory__head"><div><p class="pw-section-code">THE COMPLETE DIRECTORY</p><h2 id="pw-directory-title">Find a site.<br><em>Open a card.</em></h2></div><p>Choose a category above or below. Flip <strong>No login</strong> to hide every site that makes you sign up first.</p></header><div class="pw-jump" id="pw-jump-bar"><button class="pw-access-switch" type="button" role="switch" aria-checked="false" data-access-switch><span class="pw-access-switch__track" aria-hidden="true"></span><span>No login only</span></button><nav class="pw-jump__links" id="pw-jump" aria-label="Jump to a website category"></nav></div><div class="pw-directory__groups" id="pw-directory-groups"></div></section>',
-      '<footer class="pw-footer"><a class="pw-brand" href="#pw-top"><span class="pw-brand__pulse"></span><span class="pw-brand__name">Powerful Websites</span></a><p>Useful websites, filed by hand. No paid placement. Saved links stay in this browser. Catalog checked October 2026.</p><div><a href="tools.html">Site tools</a><a href="faq.html">FAQ</a><a href="best-practices.html">Safety guide</a><a href="https://github.com/hepler1394/powerful-websites-library" rel="noopener noreferrer">GitHub</a><a href="#pw-top">Top ↑</a></div></footer>',
+      '<footer class="pw-footer"><a class="pw-brand" href="#pw-top"><span class="pw-brand__pulse"></span><span class="pw-brand__name">Powerful Websites</span></a><p>Useful websites, filed by hand. No paid placement. Saved links stay in this browser. Catalog checked October 2026.</p><div><a href="youtube.html">YouTube &amp; Mods</a><a href="tools.html">Site tools</a><a href="faq.html">FAQ</a><a href="best-practices.html">Safety guide</a><a href="https://github.com/hepler1394/powerful-websites-library" rel="noopener noreferrer">GitHub</a><a href="#pw-top">Top ↑</a></div></footer>',
     '</main>',
     '<button class="pw-to-top" id="pw-to-top" type="button" aria-label="Scroll back to the top"><span>TOP</span></button>',
     '<button class="pw-backdrop" id="pw-backdrop" type="button" aria-label="Close results"></button>',

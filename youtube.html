@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#020202">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="YouTube modding channels, ad-free YouTube clients, and complete console modding guides for Wii, Wii U, PS4 11.00 PPPwn/GoldHEN, and Nintendo Switch 1 & Switch 2 recent hacks.">
+  <link rel="canonical" href="https://www.ntkwebsites.com/youtube.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Powerful Free Websites Library">
+  <meta property="og:title" content="YouTube & Console Modding Hub — Wii, Wii U, PS4, Switch 1 & 2">
+  <meta property="og:description" content="Curated YouTube modding channels, ad-free YouTube tools, and homebrew/CFW guides for Wii, Wii U, PS4 hacked, and Nintendo Switch 1 & 2.">
+  <meta property="og:url" content="https://www.ntkwebsites.com/youtube.html">
+  <meta property="og:image" content="https://www.ntkwebsites.com/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YouTube & Console Modding Hub — Powerful Websites">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjZGMyNjI2Ii8+PHBvbHlnb24gcG9pbnRzPSIzNSwyNSA3NSw1MCAzNSw3NSIgZmlsbD0id2hpdGUiLz48L3N2Zz4=">
+  <title>YouTube &amp; Console Modding — Wii, Wii U, PS4, Switch 1 &amp; 2 — Powerful Websites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="reference-desk.css?v=10">
+  <link rel="stylesheet" href="pages.css?v=2">
+  <style>
+    .ym-hero {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: clamp(48px, 6vw, 88px) clamp(16px, 5vw, 78px) clamp(34px, 4vw, 54px);
+      border-bottom: 1px solid var(--border);
+    }
+    .ym-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      color: var(--accent);
+      font: 600 11px/1.3 var(--pw-mono);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .ym-kicker::before {
+      width: 34px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+    }
+    .ym-title {
+      margin: 0 0 20px;
+      color: var(--text);
+      font: 800 clamp(40px, 6.4vw, 88px)/.88 var(--pw-display);
+      letter-spacing: -.075em;
+      text-transform: uppercase;
+    }
+    .ym-title em {
+      display: block;
+      color: transparent;
+      font-style: normal;
+      -webkit-text-stroke: 1.2px #ef2831;
+    }
+    .ym-deck {
+      max-width: 680px;
+      margin: 0 0 28px;
+      color: var(--text-dim);
+      font-size: clamp(15px, 1.35vw, 18px);
+      line-height: 1.55;
+    }
+    .ym-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 620px) auto;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ym-search {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      min-height: 60px;
+      padding: 6px 10px 6px 18px;
+      background: rgba(3, 3, 3, .84);
+      border: 1px solid rgba(255, 255, 255, .54);
+      clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+    }
+    .ym-search:focus-within {
+      border-color: var(--accent);
+    }
+    .ym-search__glyph {
+      color: var(--accent);
+      font: 500 24px/1 var(--pw-mono);
+    }
+    .ym-search input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font: 500 17px/1 Inter, Arial, sans-serif;
+    }
+    .ym-search input::placeholder {
+      color: #777870;
+    }
+    .ym-search__clear {
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font: 700 10px/1 var(--pw-mono);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .ym-search__clear:hover {
+      color: #020202;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .ym-meta-readout {
+      color: var(--text-muted);
+      font: 600 11px/1.4 var(--pw-mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .ym-meta-readout strong {
+      color: var(--accent);
+    }
+    .ym-rail {
+      position: sticky;
+      top: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 clamp(16px, 5vw, 78px);
+      border-bottom: 1px solid #5b070c;
+      background: rgba(5, 2, 2, .94);
+      backdrop-filter: blur(16px);
+    }
+    .ym-rail::-webkit-scrollbar {
+      display: none;
+    }
+    .ym-rail button, .ym-rail a {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 16px;
+      border: 0;
+      border-right: 1px solid rgba(255, 255, 255, .08);
+      background: transparent;
+      color: #b0a8a4;
+      font: 600 10px/1 var(--pw-mono);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .ym-rail button:hover, .ym-rail a:hover {
+      color: #fff;
+      background: #a70810;
+    }
+    .ym-rail button[aria-pressed="true"] {
+      color: #fff;
+      background: #180405;
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+    .ym-rail button span {
+      color: var(--accent);
+    }
+    .ym-main {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: clamp(36px, 5vw, 72px) clamp(16px, 5vw, 78px) clamp(90px, 10vw, 160px);
+    }
+    .ym-shelf {
+      margin-bottom: clamp(54px, 7vw, 96px);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      scroll-margin-top: 126px;
+    }
+    .ym-shelf[hidden] {
+      display: none !important;
+    }
+    .ym-shelf__head {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      min-height: 124px;
+      padding: 24px clamp(18px, 3vw, 38px);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #060606;
+    }
+    .ym-shelf__code {
+      color: var(--accent);
+      font: 700 12px/1 var(--pw-mono);
+      letter-spacing: .08em;
+    }
+    .ym-shelf__head h2 {
+      margin: 0;
+      color: #fff;
+      font: 700 clamp(26px, 3vw, 44px)/1 var(--pw-display);
+      letter-spacing: -.055em;
+    }
+    .ym-shelf__head p {
+      margin: 8px 0 0;
+      color: var(--text-muted);
+      font: 500 11px/1.4 var(--pw-mono);
+      text-transform: uppercase;
+    }
+    .ym-shelf__badge {
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 41, 41, .45);
+      color: var(--accent);
+      font: 700 10px/1 var(--pw-mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .ym-empty {
+      padding: 64px 24px;
+      border: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font: 500 14px/1.5 Inter, Arial, sans-serif;
+    }
+    .ym-empty strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #fff;
+      font: 700 26px/1 var(--pw-display);
+    }
+    @media (max-width: 860px) {
+      .ym-controls {
+        grid-template-columns: 1fr;
+      }
+      .ym-shelf__head {
+        grid-template-columns: 42px 1fr;
+      }
+      .ym-shelf__badge {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="pw-pagebar" aria-label="Site">
+    <a class="pw-pagebar__brand" href="./"><i aria-hidden="true"></i><span>Powerful Websites</span></a>
+    <div class="pw-pagebar__links">
+      <a href="./">Directory</a>
+      <a href="youtube.html" aria-current="page">YouTube &amp; Mods</a>
+      <a href="tools.html">Site tools</a>
+      <a href="faq.html">FAQ</a>
+      <a href="best-practices.html">Safety guide</a>
+    </div>
+  </nav>
+
+  <header class="ym-hero">
+    <p class="ym-kicker">Living console modding &amp; YouTube index</p>
+    <h1 class="ym-title">YouTube &amp; Console<br><em>Modding Hub.</em></h1>
+    <p class="ym-deck">Every active guide, homebrew tool, exploit, emulator, and YouTube modding channel for Nintendo Wii, Wii U, PS4 (9.00 &amp; 11.00 PPPwn / GoldHEN), PS5, and Nintendo Switch 1 &amp; Switch 2 — paired with ad-free YouTube clients and archivers.</p>
+    <div class="ym-controls">
+      <div class="ym-search" role="search">
+        <span class="ym-search__glyph" aria-hidden="true">⌕</span>
+        <input id="ym-q" type="search" autocomplete="off" spellcheck="false" placeholder="Filter Wii, Wii U, PS4, PPPwn, Switch 2, ReVanced, Modded Warfare..." aria-label="Filter YouTube and console modding sites">
+        <button id="ym-clear" class="ym-search__clear" type="button" hidden>Clear</button>
+      </div>
+      <div class="ym-meta-readout"><strong id="ym-shown">0</strong> of <span id="ym-total">0</span> verified resources shown</div>
+    </div>
+  </header>
+
+  <nav class="ym-rail" id="ym-rail" aria-label="Console and YouTube sections">
+    <button type="button" data-section="all" aria-pressed="true">All sections <span id="ym-count-all"></span></button>
+    <button type="button" data-section="yt-channels" aria-pressed="false">01 YouTube Channels</button>
+    <button type="button" data-section="wii-mods" aria-pressed="false">02 Wii Mods</button>
+    <button type="button" data-section="wiiu-mods" aria-pressed="false">03 Wii U Mods</button>
+    <button type="button" data-section="ps4-hacks" aria-pressed="false">04 PS4 Hacked &amp; PS5</button>
+    <button type="button" data-section="switch-hacks" aria-pressed="false">05 Switch 1 &amp; Switch 2</button>
+    <button type="button" data-section="yt-tools" aria-pressed="false">06 Ad-Free YouTube &amp; Tools</button>
+    <button type="button" data-section="multi-console" aria-pressed="false">07 3DS, Vita &amp; Hubs</button>
+  </nav>
+
+  <main class="ym-main" id="main-content">
+    <div id="ym-shelves"></div>
+    <div class="ym-empty" id="ym-empty" hidden>
+      <strong>No matching guides or channels.</strong>
+      Try a shorter term such as wii, wii u, ps4, pppwn, switch, revanced, or yt-dlp.
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Powerful Free Websites Library &middot; YouTube &amp; Console Modding Hub &middot; Checked November 2026 &middot; <a href="./">Back to Full Directory</a> &middot; <a href="tools.html">Site Tools</a> &middot; <a href="best-practices.html">Safety Guide</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var SECTIONS = [
+        {
+          id: 'yt-channels',
+          code: '01',
+          title: 'Console Modding YouTube Channels & Video Guides',
+          subtitle: 'Step-by-step video walkthroughs for PS4 11.00 PPPwn, GoldHEN, Wii, Wii U Aroma, and Switch 1 & 2',
+          badge: 'YouTube Guides',
+          sites: [
+            { n: 'Modded Warfare (YouTube)', u: 'https://www.youtube.com/@MODDEDWARFARE', d: 'Reference video tutorials for PS4 9.00/11.00 PPPwn jailbreaks, GoldHEN setup, shadPS4, PS5 exploits, and console homebrew.', l: 'PS4 / PS5 / Xbox / Homebrew tutorials', a: 'open', k: 'youtube channel modded warfare ps4 p54 jailbreak pppwn goldhen ps5 tutorials video' },
+            { n: 'MrMario2011 (YouTube)', u: 'https://www.youtube.com/@MrMario2011', d: 'Detailed, long-form modding tutorials for PS4, PS3, Xbox 360, original Wii, Wii U, PS Vita, and optical drive emulators.', l: 'PS4 / Wii / Wii U / PS3 / Vita tutorials', a: 'open', k: 'youtube channel mrmario2011 ps4 p54 ps3 wii wii u vita modding jailbreak guides' },
+            { n: 'Blaine Locklair (YouTube)', u: 'https://www.youtube.com/@BlaineLocklair', d: 'Beginner-friendly step-by-step video walkthroughs for Wii, Wii U Aroma, 3DS, PS Vita, PS4, PSP, and retro handhelds.', l: 'Wii / Wii U / 3DS / Vita / PS4 guides', a: 'open', k: 'youtube channel blaine locklair wii wii u 3ds vita ps4 modding guides' },
+            { n: 'FunkyScott47 (YouTube)', u: 'https://www.youtube.com/@FunkyScott47', d: 'Dedicated Wii and Wii U homebrew tutorials covering USB Loader GX, Nintendont, Aroma CFW, Pretendo Network, and WiiLink.', l: 'Wii & Wii U modding specialist', a: 'open', k: 'youtube channel funkyscott47 wii wii u aroma pretendo usb loader gx modding' },
+            { n: 'Modern Vintage Gamer (YouTube)', u: 'https://www.youtube.com/@ModernVintageGamer', d: 'Technical breakdowns of Nintendo Switch 1 & Switch 2 security, PS4/PS5 kernel exploits, Wii/Wii U architecture, and emulation milestones.', l: 'Emulator & console security developer', a: 'open', k: 'youtube channel mvg modern vintage gamer switch 1 switch 2 ps4 wii emulation security' },
+            { n: 'Macho Nacho Productions (YouTube)', u: 'https://www.youtube.com/@MachoNachoProductions', d: 'Hardware console modding: HDMI upgrades, USB-C conversions, optical drive replacements (ODEs), and custom shell builds.', l: 'Soldering & hardware mod builds', a: 'open', k: 'youtube channel macho nacho hardware mods hdmi ode gamecube wii switch' },
+            { n: 'Retro Game Corps (YouTube)', u: 'https://www.youtube.com/@RetroGameCorps', d: 'Setup guides for EmuDeck, RetroArch, Cemu, Dolphin, Steam Deck emulation, and handheld custom firmware.', l: 'Paired with written guides at retrogamecorps.com', a: 'open', k: 'youtube channel retro game corps emulation handhelds steam deck retroarch cemu dolphin' },
+            { n: 'Voultar (YouTube)', u: 'https://www.youtube.com/@Voultar', d: 'Precision soldering, modchip installation technique, RGB/HDMI board installs, and console trace repair.', l: 'Hardware soldering & modchip guides', a: 'open', k: 'youtube channel voultar soldering modchip switch wii hardware repair' }
+          ]
+        },
+        {
+          id: 'wii-mods',
+          code: '02',
+          title: 'Wii Mods, Homebrew & Online Revival',
+          subtitle: 'LetterBomb, str2hax, ModMii, Open Shop Channel, USB Loader GX, Nintendont, Wiimmfi & WiiLink',
+          badge: 'Nintendo Wii',
+          sites: [
+            { n: 'Wii Hacks Guide', u: 'https://wii.hacks.guide', d: 'Community-maintained step-by-step Wii softmod guide: LetterBomb, Wilbrand, str2hax, BootMii, Priiloader, cIOS, and brick protection.', l: 'Works on every Wii revision including Wii mini', a: 'open', k: 'wii mods wii hacks guide homebrew channel letterbomb str2hax bootmii priiloader cios' },
+            { n: 'ModMii', u: 'https://modmii.github.io', d: 'Windows wizard for Wii and vWii (Wii U) that downloads every required homebrew app, IOS/cIOS WAD, and generates a custom offline guide.', l: 'Windows PC required for the installer wizard', a: 'open', k: 'wii mods modmii wii u vwii softmod wizard wad installer' },
+            { n: 'Open Shop Channel (OSC)', u: 'https://oscwii.org', d: 'Active repository of Wii homebrew apps, utilities, emulators, and games — browse in the browser or install directly on-console via Homebrew Browser.', l: 'No login; direct ZIP downloads', a: 'open', k: 'wii mods open shop channel osc homebrew browser apps' },
+            { n: 'USB Loader GX', u: 'https://github.com/wiidev/usbloadergx', d: 'The standard backup loader for Wii and vWii: launches Wii and GameCube games from USB or SD with cover art, Ocarina cheats, and Nintendont integration.', l: 'Requires cIOS d2x installed via wii.hacks.guide', a: 'open', k: 'wii mods usb loader gx backup loader wbfs iso gamecube' },
+            { n: 'Nintendont', u: 'https://github.com/FIX94/Nintendont', d: 'Runs GameCube games at native speed on Wii and Wii U from SD or USB, adding memory card emulation, widescreen, and Bluetooth/USB controller support.', l: 'Not an emulator; runs natively on Broadway/Espresso CPU', a: 'open', k: 'wii mods wii u nintendont gamecube loader controller support' },
+            { n: 'Wiimmfi', u: 'https://wiimmfi.de', d: 'Replacement Nintendo Wi-Fi Connection server keeping Mario Kart Wii, Super Smash Bros. Brawl, and 100+ Wii/DS games playable online.', l: 'Some games require a 7-day console activation wait against cheaters', a: 'open', k: 'wii mods wiimmfi mario kart wii online servers multiplayer' },
+            { n: 'WiiLink', u: 'https://www.wiilink24.com', d: 'Restores defunct WiiConnect24 channels — Forecast, News, Everybody Votes, Check Mii Out, Nintendo Channel, plus Kirby TV and Food Channel.', l: 'Requires a modded Wii, vWii, or Dolphin Emulator', a: 'open', k: 'wii mods wiilink riiconnect24 wiiconnect24 channels revival' },
+            { n: 'CTGP Revolution', u: 'https://www.chadsoft.co.uk', d: '200+ custom tracks, 200cc mode, custom time-trial ghosts, and built-in Wiimmfi online matchmaking for Mario Kart Wii.', l: 'Requires an original Mario Kart Wii disc', a: 'open', k: 'wii mods ctgp revolution mario kart wii custom tracks chadsoft' },
+            { n: 'Priiloader', u: 'https://github.com/DacoTaco/priiloader', d: 'Essential Wii and vWii brick protection that loads before the System Menu, enabling region-free discs, Wiimmfi patching, and BootMii recovery.', l: 'Must be installed right after the Homebrew Channel', a: 'open', k: 'wii mods priiloader brick protection region free system menu hacks' },
+            { n: 'WiiBrew Wiki', u: 'https://wiibrew.org', d: 'Comprehensive technical encyclopedia of Wii hardware, IOS architecture, exploits, homebrew applications, and development libraries.', l: 'None', a: 'open', k: 'wii mods wiibrew wiki homebrew documentation' },
+            { n: 'Dolphin Emulator', u: 'https://dolphin-emu.org', d: 'Open-source GameCube and Wii emulator for Windows, Linux, macOS, and Android with 4K rendering, netplay, and full Wii NAND/mod support.', l: 'Bring your own game dumps', a: 'open', k: 'wii mods gamecube dolphin emulator hd netplay' }
+          ]
+        },
+        {
+          id: 'wiiu-mods',
+          code: '03',
+          title: 'Wii U Mods, Aroma CFW & Pretendo Network',
+          subtitle: 'Wii U Hacks Guide, Aroma modular environment, Pretendo online servers, Bloopair & Cemu',
+          badge: 'Nintendo Wii U',
+          sites: [
+            { n: 'Wii U Hacks Guide', u: 'https://wiiu.hacks.guide', d: 'Official step-by-step Wii U modding guide installing the Aroma custom firmware environment, PayloadLoader autoboot, and full NAND backup.', l: 'Supports Wii U firmware 5.5.0 through 5.5.6', a: 'open', k: 'wii u mods wiiu hacks guide aroma tiramisu nand backup' },
+            { n: 'Aroma CFW (Wii U)', u: 'https://aroma.foryour.cafe', d: 'Modern Wii U custom firmware environment with modular plugins (.wps), Wii U Plugin System, Inkay (Pretendo), Bloopair, and FTPiiU Everywhere.', l: 'Legacy .elf homebrew requires the Tiramisu environment', a: 'open', k: 'wii u mods aroma cfw plugins tiramisu foryourcafe' },
+            { n: 'Pretendo Network', u: 'https://pretendo.network', d: 'Open-source Nintendo Network replacement restoring online play and Miiverse (Juxtaposition) for Wii U and 3DS — Splatoon, Mario Kart 8, Super Mario Maker.', l: 'Account registration on pretendo.network required to link PNID', a: 'optional', k: 'wii u mods 3ds pretendo network online servers miiverse splatoon mario kart 8' },
+            { n: 'Homebrew App Store (Wii U & Switch)', u: 'https://hb-app.store', d: 'ForTheUsers web and on-console repository of Wii U (.wuhb / .rpx) and Nintendo Switch (.nro) homebrew apps, plugins, and emulators.', l: 'None', a: 'open', k: 'wii u mods switch homebrew app store fortheusers wuhb nro' },
+            { n: 'Bloopair (Wii U)', u: 'https://github.com/GaryOderNichts/Bloopair', d: 'Aroma plugin that pairs DualShock 4, DualSense (PS5), Nintendo Switch Pro, and Xbox Bluetooth controllers natively as Wii U Pro Controllers.', l: 'Bundled with standard Aroma installations', a: 'open', k: 'wii u mods bloopair bluetooth controllers ps4 ps5 switch pro' },
+            { n: 'NUSspli', u: 'https://github.com/V10lator/NUSspli', d: 'On-console Wii U NUS content installer and title manager built for Aroma with queue support and USB/NAND target selection.', l: 'Requires Aroma CFW', a: 'open', k: 'wii u mods nusspli wup installer nus aroma' },
+            { n: 'Cemu Wii U Emulator', u: 'https://cemu.info', d: 'Open-source Wii U emulator for Windows, Linux, and macOS with graphic packs, 60 FPS/4K patches, mod loader support, and Pretendo online play.', l: 'Requires dumped game files and keys', a: 'open', k: 'wii u mods cemu emulator graphic packs 4k 60fps' }
+          ]
+        },
+        {
+          id: 'ps4-hacks',
+          code: '04',
+          title: 'PS4 Hacked (9.00 / 11.00 PPPwn) & PS5 Scene',
+          subtitle: 'PPPwn kernel exploit up to FW 11.00, GoldHEN, PKG-Zone, OrbisPatches, shadPS4 & PS5 BD-JB/UMTX',
+          badge: 'PS4 / PS5 Scene',
+          sites: [
+            { n: 'PS4 ConsoleMods Wiki', u: 'https://consolemods.org/wiki/PS4:PS4_Mods_Wiki', d: 'Complete PS4 jailbreak reference covering firmware compatibility (5.05, 6.72, 9.00 pOOBs4, 9.00–11.00 PPPwn), GoldHEN, and fake PKG workflows.', l: 'Firmware 11.02+ cannot be downgraded to 11.00 without a prior hardware syscon backup', a: 'open', k: 'ps4 p54 hacked jailbreak consolemods wiki firmware 9.00 11.00 pppwn goldhen' },
+            { n: 'PPPwn (PS4 11.00 Kernel Exploit)', u: 'https://github.com/TheOfficialFloW/PPPwn', d: 'PlayStation 4 PPPoE kernel RCE exploit by TheFloW supporting PS4 firmwares up to 11.00 over an Ethernet connection from PC, Raspberry Pi, Luckfox Pico, or router.', l: 'Requires Ethernet PPPoE trigger on each cold boot (Rest Mode preserves GoldHEN)', a: 'open', k: 'ps4 p54 hacked pppwn 11.00 exploit theflow ethernet jailbreak' },
+            { n: 'PPPwn GUI & Loader Tools', u: 'https://github.com/Scene-Collective/ps4-payload-sdk', d: 'Open-source PS4 payload development kit and scene ecosystem used alongside Modded Warfare PPPwn GUI, PPPwn-CPP, and Luckfox Pico auto-loaders.', l: 'Pair with stage2 GoldHEN payload for your exact PS4 firmware', a: 'open', k: 'ps4 p54 hacked pppwn gui modded warfare luckfox payload' },
+            { n: 'GoldHEN (PS4 Homebrew Enabler)', u: 'https://github.com/GoldHEN/GoldHEN', d: 'Essential PS4 homebrew enabler by SiSTR0 adding Package Installer, FTP/binloader servers, 60 FPS game patches, cheats, trophy debug, and Rest Mode support.', l: 'Supports PS4 firmwares 5.05 through 11.00', a: 'open', k: 'ps4 p54 hacked goldhen sistr0 fpkg 60fps cheats homebrew enabler' },
+            { n: 'PKG-Zone (PS4 & PS5 Homebrew Store)', u: 'https://pkg-zone.com', d: 'Browser and on-console repository of PS4 and PS5 homebrew PKGs including Apollo Save Tool, Itemzflow Game Manager, PS4-Xplorer, and emulators.', l: 'None', a: 'open', k: 'ps4 p54 ps5 hacked pkg zone homebrew store itemzflow apollo save tool' },
+            { n: 'OrbisPatches (PS4 Game Updates)', u: 'https://orbispatches.com', d: 'Database of retail PS4 game title updates showing patch notes, minimum required firmware per patch version, and build metadata.', l: 'Retail update metadata; fake PKGs use remarried patches', a: 'open', k: 'ps4 p54 hacked orbispatches game updates firmware check' },
+            { n: 'ProsperoPatches (PS5 Game Updates)', u: 'https://prosperopatches.com', d: 'Tracks PlayStation 5 game patches, version histories, and required PS5 system firmware levels across every region.', l: 'None', a: 'open', k: 'ps5 ps4 p54 prosperopatches firmware updates database' },
+            { n: 'shadPS4 Emulator', u: 'https://shadps4.net', d: 'Rapidly advancing open-source PlayStation 4 emulator for Windows, Linux, and macOS already booting and running Bloodborne and dozens of commercial PS4 titles.', l: 'Requires dumped PS4 decrypted packages and system modules', a: 'open', k: 'ps4 p54 hacked shadps4 emulator bloodborne pc linux' },
+            { n: 'Wololo.net (PS4, PS5 & Switch Scene News)', u: 'https://wololo.net', d: 'Long-running console hacking news covering PS4 PPPwn, PS5 UMTX/BD-JB/Hypervisor research, GoldHEN releases, and Switch scene updates.', l: 'None', a: 'open', k: 'ps4 p54 ps5 switch hacked wololo scene news jailbreak' },
+            { n: 'PSX-Place', u: 'https://www.psx-place.com', d: 'Primary PlayStation homebrew development forum for PS4, PS5, PS3 (Evilnat CFW / PS3HEN), PS Vita, and PS2 (OPL / FMCB) releases.', l: 'Browsing and downloads are open; posting requires a free forum account', a: 'optional', k: 'ps4 p54 ps5 ps3 vita psx place homebrew forum' }
+          ]
+        },
+        {
+          id: 'switch-hacks',
+          code: '05',
+          title: 'Nintendo Switch 1 & Switch 2 Recent Hacks, CFW & Emulation',
+          subtitle: 'NH Switch Guide, Atmosphere CFW, Hekate, SwitchBrew Switch 1 & Switch 2 research, Switchroot & Ryubing',
+          badge: 'Switch 1 & Switch 2',
+          sites: [
+            { n: 'NH Switch Guide', u: 'https://switch.hacks.guide', d: 'Step-by-step Nintendo Switch custom firmware guide covering RCM fusee-gelee (unpatched V1), EmuMMC setup, Hekate bootloader, Atmosphere CFW, and brick prevention.', l: 'Patched V1, V2 (Mariko), Lite, and OLED consoles require a hardware modchip (Picofly / RP2040)', a: 'open', k: 'nintendo switch 1 swich hacks guide atmosphere hekate emummc rcm modchip picofly' },
+            { n: 'SwitchBrew Wiki (Switch 1 & Switch 2)', u: 'https://switchbrew.org', d: 'Primary technical reverse-engineering wiki documenting Nintendo Switch 1 (Horizon OS, Tegra X1) and Nintendo Switch 2 hardware, firmware updates, and security architecture.', l: 'Technical documentation; does not host copyrighted binaries', a: 'open', k: 'nintendo switch 1 switch 2 swich recent hacks switchbrew wiki firmware reverse engineering' },
+            { n: 'GBAtemp Switch 1 & Switch 2 Scene Hub', u: 'https://gbatemp.net/forums/nintendo-switch.283/', d: 'Active forum for Nintendo Switch 1 & Switch 2 recent hacks, custom firmware releases, Picofly/RP2040 modchip guides, MIG Switch flashcart reports, and 60 FPS game mods.', l: 'Reading is open; account needed to reply', a: 'optional', k: 'nintendo switch 1 switch 2 swich recent hacks gbatemp modchip mig switch cfw mods' },
+            { n: 'Atmosphere CFW (Switch)', u: 'https://github.com/Atmosphere-NX/Atmosphere', d: 'The flagship open-source Nintendo Switch custom firmware by SciresM supporting LayeredFS game mods (exefs/romfs), sysmodules, EmuMMC, and current Horizon OS releases.', l: 'Requires an RCM-vulnerable V1 Switch or an installed RP2040/Picofly modchip', a: 'open', k: 'nintendo switch 1 swich atmosphere cfw sciresm layeredfs game mods' },
+            { n: 'Hekate Bootloader (CTCaer)', u: 'https://github.com/CTCaer/hekate', d: 'Graphical touch bootloader for Nintendo Switch: creates and manages EmuMMC partitions, full eMMC NAND backups, SD partitioning for Android/Linux, and USB mass storage.', l: 'None', a: 'open', k: 'nintendo switch 1 swich hekate bootloader ctcaer nyx emummc nand backup' },
+            { n: 'Switchroot (Android & Linux on Switch)', u: 'https://switchroot.org', d: 'Official LineageOS Android and Ubuntu/Fedora Linux distributions for modded Nintendo Switch consoles with full GPU acceleration, Joy-Con, and dock support.', l: 'Requires Hekate SD card partitioning', a: 'open', k: 'nintendo switch 1 swich switchroot android lineageos ubuntu linux' },
+            { n: 'DBI Switch Installer', u: 'https://github.com/rashevskyv/dbi/releases', d: 'Fast USB MTP, network, and SD installer and title manager for Nintendo Switch homebrew, updates, and DLC with ticket cleanup.', l: 'Latest releases ship English and Russian builds', a: 'open', k: 'nintendo switch 1 swich dbi installer mtp usb title manager' },
+            { n: 'JKSV (Switch Save Manager)', u: 'https://github.com/J-D-K/JKSV', d: 'Full-featured save data backup, restore, and export tool for Nintendo Switch supporting profile, device, BCAT, and cloud/WebDAV sync.', l: 'Requires Atmosphere CFW and Homebrew Menu', a: 'open', k: 'nintendo switch 1 swich jksv save manager backup restore' },
+            { n: 'MissionControl (Switch Bluetooth)', u: 'https://github.com/ndeadly/MissionControl', d: 'Atmosphere background sysmodule that lets you pair PS4, PS5 DualSense, Xbox Series, Wii U Pro, and Wiimote controllers natively over Bluetooth on Switch.', l: 'Requires Atmosphere CFW', a: 'open', k: 'nintendo switch 1 swich missioncontrol bluetooth controllers ps4 ps5 xbox' },
+            { n: 'Ryubing (Ryujinx Switch Emulator Fork)', u: 'https://github.com/Ryubing/Ryujinx', d: 'Actively maintained community continuation of the Ryujinx Nintendo Switch emulator for Windows, Linux, and macOS with LDN multiplayer and mod support.', l: 'Requires your own dumped Switch prod.keys, firmware, and games', a: 'open', k: 'nintendo switch 1 swich ryubing ryujinx emulator pc mac linux' }
+          ]
+        },
+        {
+          id: 'yt-tools',
+          code: '06',
+          title: 'Ad-Free YouTube Clients, Downloaders & Browser Tools',
+          subtitle: 'ReVanced, SmartTube, FreeTube, NewPipe, PipePipe, yt-dlp, Stacher, Parabolic, SponsorBlock & DeArrow',
+          badge: 'YouTube Tools',
+          sites: [
+            { n: 'ReVanced', u: 'https://revanced.app', d: 'Official open-source patcher for Android YouTube and YouTube Music: removes ads, enables background play, restores dislikes, and integrates SponsorBlock.', l: 'Android; patches your own clean APK on-device with ReVanced Manager', a: 'open', k: 'youtube revanced android patcher adblock background play sponsorblock' },
+            { n: 'SmartTube', u: 'https://smarttubeapp.github.io', d: 'Open-source, ad-free YouTube client built for Android TV, Google TV, Fire TV Stick, and NVIDIA Shield with SponsorBlock, DeArrow, and 4K/8K 60fps HDR.', l: 'Android TV and Fire TV devices only', a: 'open', k: 'youtube smarttube smarttubenext android tv firestick adblock sponsorblock' },
+            { n: 'FreeTube', u: 'https://freetubeapp.io', d: 'Private desktop YouTube client for Windows, macOS, and Linux. Subscriptions and watch history stay locally on your computer with SponsorBlock and DeArrow built in.', l: 'Desktop app download; no Google account sign-in', a: 'open', k: 'youtube freetube desktop client privacy adblock sponsorblock' },
+            { n: 'NewPipe', u: 'https://newpipe.net', d: 'Lightweight open-source Android YouTube client that needs no Google Play Services — supports background audio, picture-in-picture, and direct video/MP3 downloads.', l: 'Android only; install via APK or F-Droid', a: 'open', k: 'youtube newpipe android background play download no ads' },
+            { n: 'PipePipe', u: 'https://pipepipe.dev', d: 'Actively maintained NewPipe fork for Android adding built-in SponsorBlock, Return YouTube Dislike, comment replies, and YouTube/BiliBili/NicoNico playback.', l: 'Android only', a: 'open', k: 'youtube pipepipe android newpipe sponsorblock dislike' },
+            { n: 'Tubular (NewPipe + SponsorBlock)', u: 'https://github.com/polymorphicshade/Tubular', d: 'Drop-in fork of NewPipe for Android that adds SponsorBlock segment skipping and Return YouTube Dislike directly into the player.', l: 'Android only', a: 'open', k: 'youtube tubular newpipe sponsorblock return youtube dislike android' },
+            { n: 'LibreTube', u: 'https://libretube.dev', d: 'Open-source Android YouTube front-end powered by Piped instances or local extraction, with SponsorBlock, chapters, and audio-only mode.', l: 'Android only', a: 'open', k: 'youtube libretube android piped privacy adblock' },
+            { n: 'Grayjay', u: 'https://grayjay.app', d: 'Creator-first video client for Android and desktop that merges subscriptions from YouTube, Twitch, Rumble, Nebula, and Odyssey with offline downloads.', l: 'Free to use completely; optional license purchase', a: 'open', k: 'youtube grayjay futo multi platform client android desktop' },
+            { n: 'Invidious', u: 'https://invidious.io', d: 'Open-source alternative web front-end for YouTube with zero Google tracking, audio-only mode, and no JavaScript required to watch.', l: 'Public instances occasionally hit YouTube IP rate limits', a: 'open', k: 'youtube invidious web frontend privacy no tracking' },
+            { n: 'yt-dlp', u: 'https://github.com/yt-dlp/yt-dlp', d: 'The definitive open-source command-line downloader for YouTube and 1,000+ video sites — supports 4K/8K, SponsorBlock chapter stripping, subtitles, and playlists.', l: 'Command-line tool (use Stacher or Parabolic for a desktop GUI)', a: 'open', k: 'youtube yt-dlp downloader cli 4k audio playlist' },
+            { n: 'Stacher', u: 'https://stacher.io', d: 'Polished desktop GUI for yt-dlp on Windows, macOS, and Linux — paste a YouTube URL to download 4K video, MP3/FLAC audio, subtitles, or cropped time ranges.', l: 'Desktop app', a: 'open', k: 'youtube stacher yt-dlp gui desktop downloader' },
+            { n: 'Parabolic (Nickvision)', u: 'https://github.com/NickvisionApps/Parabolic', d: 'Open-source graphical frontend for yt-dlp on Windows and Linux with simultaneous downloads, keyring credential support, and metadata tagging.', l: 'Desktop app', a: 'open', k: 'youtube parabolic yt-dlp gui open source downloader' },
+            { n: 'Seal (Android Video Downloader)', u: 'https://github.com/JunkFood02/Seal', d: 'Material You Android video and audio downloader powered by yt-dlp — share any YouTube link from the Android share sheet to save video or MP3.', l: 'Android only', a: 'open', k: 'youtube seal android yt-dlp video audio downloader' },
+            { n: 'YTDLnis', u: 'https://github.com/deniscerri/ytdlnis', d: 'Full-featured Android yt-dlp client supporting playlist queues, SponsorBlock chapter cutting, audio conversion, and custom command templates.', l: 'Android only', a: 'open', k: 'youtube ytdlnis android yt-dlp sponsorblock cut' },
+            { n: 'SponsorBlock', u: 'https://sponsor.ajay.app', d: 'Crowdsourced browser extension (and API used by ReVanced/SmartTube/FreeTube) that automatically skips YouTube sponsor reads, intros, and filler.', l: 'None', a: 'open', k: 'youtube sponsorblock skip sponsors extension' },
+            { n: 'DeArrow', u: 'https://dearrow.ajay.app', d: 'From the creator of SponsorBlock: replaces clickbait all-caps YouTube titles and shocked-face thumbnails with accurate community titles and video frames.', l: 'Free browser extension or optional paid key', a: 'open', k: 'youtube dearrow clickbait titles thumbnails extension' },
+            { n: 'Return YouTube Dislike', u: 'https://returnyoutubedislike.com', d: 'Browser extension and open API that restores dislike counts on YouTube videos using archived pre-2021 data and live extension user votes.', l: 'Estimates can vary on niche videos', a: 'open', k: 'youtube return dislike count extension' },
+            { n: 'Unhook (Remove YouTube Distractions)', u: 'https://unhook.app', d: 'Browser extension that hides the YouTube home feed, Shorts tab, sidebar recommendations, end-screen cards, or comments with individual toggles.', l: 'None', a: 'open', k: 'youtube unhook hide shorts recommendations distraction free' },
+            { n: 'YouTube Transcript (Tactiq)', u: 'https://tactiq.io/tools/youtube-transcript', d: 'Paste any YouTube video URL and download the full timestamped transcript as plain text with no account required.', l: 'Video must have captions or auto-captions enabled', a: 'open', k: 'youtube transcript download captions text no login' },
+            { n: 'Pinchflat & TubeArchivist', u: 'https://tubearchivist.com', d: 'Self-hosted YouTube media server and channel archiver that indexes your subscriptions with full-text subtitle search and offline playback.', l: 'Self-hosted via Docker', a: 'open', k: 'youtube tubearchivist pinchflat self hosted archiver' }
+          ]
+        },
+        {
+          id: 'multi-console',
+          code: '07',
+          title: '3DS, PS Vita, Handheld CFW & Multi-Console Hubs',
+          subtitle: 'ConsoleMods Wiki, 3DS Hacks Guide, Vita Hacks Guide, EmuDeck, RetroArch & Romhack Plaza',
+          badge: 'All Consoles',
+          sites: [
+            { n: 'ConsoleMods Wiki', u: 'https://consolemods.org', d: 'Community encyclopedia of softmods, hardmods, custom firmware, and repair guides across Wii, Wii U, PS4, Switch, PS3, PS2, Xbox, and 30+ consoles.', l: 'None', a: 'open', k: 'consolemods wiki wii wii u ps4 switch ps3 xbox modding hub' },
+            { n: '3DS Hacks Guide', u: 'https://3ds.hacks.guide', d: 'Official guide to installing boot9strap and Luma3DS custom firmware on every Nintendo 3DS, 2DS, and New 3DS console.', l: 'Supports all 3DS system versions up to 11.17', a: 'open', k: '3ds hacks guide luma3ds boot9strap pretendo' },
+            { n: 'Vita Hacks Guide', u: 'https://vita.hacks.guide', d: 'Browser-based HENlo exploit and Enso permanent custom firmware guide for PlayStation Vita and PS TV (SD2Vita setup included).', l: 'No PC required for the browser exploit', a: 'open', k: 'ps vita hacks guide henkaku enso sd2vita' },
+            { n: 'Azahar (3DS Emulator / Citra Continuation)', u: 'https://github.com/azahar-emu/azahar', d: 'Merged open-source continuation of Citra (Lime3DS + PabloMK7 fork) running Nintendo 3DS games with Pretendo online support on PC and Android.', l: 'Requires dumped 3DS games and system files', a: 'open', k: '3ds azahar citra lime3ds emulator pc android' },
+            { n: 'EmuDeck', u: 'https://www.emudeck.com', d: 'Automated installer that configures RetroArch, Dolphin, Cemu, PCSX2, RPCS3, PPSSPP, and Steam ROM Manager on Steam Deck, Windows, and Linux.', l: 'Bring your own BIOS and game backups', a: 'open', k: 'emudeck steam deck windows linux cemu dolphin retroarch' },
+            { n: 'Romhack Plaza', u: 'https://romhackplaza.org', d: 'Community archive of ROM hacks, fan translations, and browser-based BPS/IPS/XDelta patcher tools (no copyrighted ROMs hosted).', l: 'Patches only; bring your own base ROM', a: 'open', k: 'romhack plaza rom hacks fan translations online patcher' }
+          ]
+        }
+      ];
+
+      var ACCESS_LABEL = { open: 'No login', optional: 'Login optional', account: 'Account required' };
+      function hostFor(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return url; } }
+      function faviconFor(url) { return 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(hostFor(url)) + '&sz=128'; }
+      function normalize(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+
+      var shelvesHost = document.getElementById('ym-shelves');
+      var searchInput = document.getElementById('ym-q');
+      var clearBtn = document.getElementById('ym-clear');
+      var shownEl = document.getElementById('ym-shown');
+      var totalEl = document.getElementById('ym-total');
+      var emptyEl = document.getElementById('ym-empty');
+      var activeSection = 'all';
+
+      var totalSites = SECTIONS.reduce(function (sum, s) { return sum + s.sites.length; }, 0);
+      totalEl.textContent = totalSites;
+      document.getElementById('ym-count-all').textContent = totalSites;
+
+      function createCard(site) {
+        var card = document.createElement('article');
+        card.className = 'pw-site-card';
+        var top = document.createElement('div');
+        top.className = 'pw-site-card__top';
+        var identity = document.createElement('div');
+        identity.className = 'pw-site-card__identity';
+        var logo = document.createElement('span');
+        logo.className = 'pw-site-card__logo';
+        var img = document.createElement('img');
+        img.src = faviconFor(site.u);
+        img.alt = '';
+        img.loading = 'lazy';
+        img.width = 42;
+        img.height = 42;
+        var fallback = document.createElement('b');
+        fallback.textContent = site.n.slice(0, 1).toUpperCase();
+        img.addEventListener('error', function () { img.hidden = true; });
+        logo.append(img, fallback);
+        var filing = document.createElement('div');
+        filing.className = 'pw-site-card__filing';
+        var host = document.createElement('small');
+        host.textContent = hostFor(site.u);
+        filing.appendChild(host);
+        identity.append(logo, filing);
+        top.appendChild(identity);
+
+        var heading = document.createElement('h3');
+        var link = document.createElement('a');
+        link.href = site.u;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = site.n;
+        heading.appendChild(link);
+
+        var brief = document.createElement('p');
+        brief.className = 'pw-site-card__brief';
+        brief.textContent = site.d;
+
+        var limitLine = document.createElement('p');
+        limitLine.className = 'pw-site-card__limit';
+        if (!site.l || /^none\b/i.test(site.l)) {
+          limitLine.textContent = 'No limits noted';
+          limitLine.classList.add('is-clear');
+        } else {
+          limitLine.textContent = site.l;
+        }
+
+        var bottom = document.createElement('div');
+        bottom.className = 'pw-site-card__bottom';
+        var tag = document.createElement('span');
+        tag.className = 'pw-access pw-access--' + (site.a || 'open');
+        tag.textContent = ACCESS_LABEL[site.a] || 'No login';
+        var visit = document.createElement('a');
+        visit.href = site.u;
+        visit.target = '_blank';
+        visit.rel = 'noopener noreferrer';
+        visit.textContent = 'Visit ↗';
+        bottom.append(tag, visit);
+
+        card.append(top, heading, brief, limitLine, bottom);
+        return card;
+      }
+
+      function render() {
+        var terms = normalize(searchInput.value).split(' ').filter(Boolean);
+        clearBtn.hidden = !terms.length;
+        var shownCount = 0;
+        var fragment = document.createDocumentFragment();
+
+        SECTIONS.forEach(function (sec) {
+          if (activeSection !== 'all' && activeSection !== sec.id) return;
+          var matching = sec.sites.filter(function (site) {
+            if (!terms.length) return true;
+            var hay = normalize([site.n, site.d, site.l, site.k, sec.title, sec.badge].join(' '));
+            return terms.every(function (t) { return hay.includes(t); });
+          });
+          if (!matching.length) return;
+          shownCount += matching.length;
+
+          var shelf = document.createElement('section');
+          shelf.className = 'ym-shelf';
+          shelf.id = sec.id;
+
+          var head = document.createElement('header');
+          head.className = 'ym-shelf__head';
+          var code = document.createElement('span');
+          code.className = 'ym-shelf__code';
+          code.textContent = sec.code;
+          var titleWrap = document.createElement('div');
+          var h2 = document.createElement('h2');
+          h2.textContent = sec.title;
+          var sub = document.createElement('p');
+          sub.textContent = matching.length + ' verified ' + (matching.length === 1 ? 'resource' : 'resources') + ' / ' + sec.subtitle;
+          titleWrap.append(h2, sub);
+          var badge = document.createElement('span');
+          badge.className = 'ym-shelf__badge';
+          badge.textContent = sec.badge;
+          head.append(code, titleWrap, badge);
+
+          var grid = document.createElement('div');
+          grid.className = 'pw-category-shelf__grid';
+          matching.forEach(function (site) { grid.appendChild(createCard(site)); });
+
+          shelf.append(head, grid);
+          fragment.appendChild(shelf);
+        });
+
+        shelvesHost.replaceChildren(fragment);
+        shownEl.textContent = shownCount;
+        emptyEl.hidden = shownCount > 0;
+      }
+
+      searchInput.addEventListener('input', render);
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        render();
+        searchInput.focus();
+      });
+
+      document.querySelectorAll('#ym-rail button[data-section]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeSection = btn.getAttribute('data-section');
+          document.querySelectorAll('#ym-rail button[data-section]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          render();
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === 'Escape' && searchInput.value) {
+          searchInput.value = '';
+          render();
+        }
+      });
+
+      var params = new URLSearchParams(location.search);
+      if (params.get('q')) searchInput.value = params.get('q');
+      if (params.get('section')) {
+        var targetBtn = document.querySelector('#ym-rail button[data-section="' + params.get('section') + '"]');
+        if (targetBtn) {
+          activeSection = params.get('section');
+          document.querySelectorAll('#ym-rail button[data-section]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === targetBtn));
+          });
+        }
+      }
+      render();
+    })();
+  </script>
+</body>
+
+</html>
