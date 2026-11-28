@@ -3,7 +3,7 @@
 (function () {
     const EXTRA11 = [
         {
-            id: "wave11-models", name: "🤖 New Model Watch — July 2026", icon: "🤖", type: "agents",
+            id: "wave11-models", name: "New Model Watch — July 2026", icon: "", type: "agents",
             desc: "The model launches that actually changed the conversation this month.",
             sites: [
                 { n: "Sakana Fugu", u: "https://sakana.ai/fugu/", d: "Sakana AI's Tokyo-built multi-agent system presented as one model. Fugu dynamically calls and coordinates specialist LLMs behind a single API instead of betting every task on one brain.", l: "Research preview", s: "Sakana AI · Jun 2026", k: "sakana fugu japan japanese tokyo ai model orchestrator multi agent llm routing" },

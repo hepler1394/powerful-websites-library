@@ -6,7 +6,7 @@
     const EXTRA9 = [
         // ─── 1. AI Coding & Agents ───────────────────────────────────────
         {
-            id: "wave9-coding", name: "💻 AI Coding & Agents — June 2026", icon: "💻", type: "agents",
+            id: "wave9-coding", name: "AI Coding & Agents — June 2026", icon: "", type: "agents",
             desc: "The tools developers are actually shipping with in mid-2026.",
             sites: [
                 { n: "Claude Code", u: "https://claude.com/claude-code", d: "Anthropic's agentic CLI that lives in your terminal — reads your whole repo, edits files, runs tests, and opens PRs. The power-user coding agent of 2026.", l: "Usage-based via Claude", s: "Dev community 2026", k: "ai coding agent terminal cli anthropic claude code repo" },
@@ -19,7 +19,7 @@
 
         // ─── 2. AI Video & Image ─────────────────────────────────────────
         {
-            id: "wave9-visual", name: "🎨 AI Video & Image — June 2026", icon: "🎨", type: "visual",
+            id: "wave9-visual", name: "AI Video & Image — June 2026", icon: "", type: "visual",
             desc: "Frontier generative media tools as of mid-2026.",
             sites: [
                 { n: "Krea", u: "https://krea.ai", d: "Real-time AI canvas — draw a rough shape and watch a photoreal image render live as you move. Combines image, video, and upscaling in one slick studio.", l: "Free tier + Pro", s: "Designer favorite 2026", k: "ai image realtime canvas krea generator upscale video" },
@@ -32,7 +32,7 @@
 
         // ─── 3. Productivity & Notes ─────────────────────────────────────
         {
-            id: "wave9-productivity", name: "📓 Productivity & Notes — June 2026", icon: "📓", type: "productivity",
+            id: "wave9-productivity", name: "Productivity & Notes — June 2026", icon: "", type: "productivity",
             desc: "Get organized and think clearer.",
             sites: [
                 { n: "Notion", u: "https://notion.so", d: "All-in-one workspace: docs, wikis, databases, and projects with AI baked in. The flexible home base for personal and team knowledge.", l: "Free for personal", s: "Everyone 2026", k: "notes docs wiki database workspace notion productivity ai" },
@@ -45,7 +45,7 @@
 
         // ─── 4. Design & Creative ────────────────────────────────────────
         {
-            id: "wave9-design", name: "🖌️ Design & Creative — June 2026", icon: "🖌️", type: "design",
+            id: "wave9-design", name: "Design & Creative — June 2026", icon: "", type: "design",
             desc: "Make things look great, no design degree required.",
             sites: [
                 { n: "Figma", u: "https://figma.com", d: "The industry-standard collaborative design tool. UI design, prototyping, whiteboarding (FigJam), and now Figma Make for AI-to-design. Free for individuals.", l: "Free starter plan", s: "Design standard 2026", k: "design ui prototype figma collaborate whiteboard free" },
@@ -58,7 +58,7 @@
 
         // ─── 5. Developer Tools ──────────────────────────────────────────
         {
-            id: "wave9-devtools", name: "🛠️ Developer Tools — June 2026", icon: "🛠️", type: "developer",
+            id: "wave9-devtools", name: "Developer Tools — June 2026", icon: "", type: "developer",
             desc: "Free utilities every developer should bookmark.",
             sites: [
                 { n: "DevDocs", u: "https://devdocs.io", d: "Every programming language and framework's docs in one fast, searchable, offline-capable app. Tab between Python, React, MDN, and 100+ more instantly.", l: "Free / open source", s: "Dev staple 2026", k: "documentation devdocs api reference offline search developer" },
@@ -71,7 +71,7 @@
 
         // ─── 6. Learning & Knowledge ─────────────────────────────────────
         {
-            id: "wave9-learning", name: "📚 Learning & Knowledge — June 2026", icon: "📚", type: "learning",
+            id: "wave9-learning", name: "Learning & Knowledge — June 2026", icon: "", type: "learning",
             desc: "Level up your skills for free.",
             sites: [
                 { n: "freeCodeCamp", u: "https://freecodecamp.org", d: "Thousands of hours of free coding curriculum with hands-on projects and real certifications. From HTML to machine learning. Nonprofit, no paywall.", l: "Free", s: "Learn-to-code standard 2026", k: "learn coding free freecodecamp programming certification web dev" },
@@ -84,7 +84,7 @@
 
         // ─── 7. Privacy & Security ───────────────────────────────────────
         {
-            id: "wave9-privacy", name: "🔒 Privacy & Security — June 2026", icon: "🔒", type: "security",
+            id: "wave9-privacy", name: "Privacy & Security — June 2026", icon: "", type: "security",
             desc: "Protect your accounts, data, and identity.",
             sites: [
                 { n: "Bitwarden", u: "https://bitwarden.com", d: "Open-source password manager with a genuinely generous free tier — unlimited passwords across all devices. The trusted, auditable choice.", l: "Free (unlimited)", s: "Security pick 2026", k: "password manager bitwarden free open source vault security 2fa" },
@@ -97,7 +97,7 @@
 
         // ─── 8. Free Utilities ───────────────────────────────────────────
         {
-            id: "wave9-utilities", name: "⚡ Free Utilities — June 2026", icon: "⚡", type: "utility",
+            id: "wave9-utilities", name: "Free Utilities — June 2026", icon: "", type: "utility",
             desc: "Little tools that solve annoying problems instantly.",
             sites: [
                 { n: "TinyWow", u: "https://tinywow.com", d: "Hundreds of free file tools in one place — PDF edit/merge/convert, image resize, video trim, and AI writers. No login, no watermark. Wildly handy.", l: "Free", s: "Utility favorite 2026", k: "free tools pdf convert image video tinywow file utility" },
@@ -110,7 +110,7 @@
 
         // ─── 9. Money & Finance ──────────────────────────────────────────
         {
-            id: "wave9-money", name: "💰 Money & Finance — June 2026", icon: "💰", type: "finance",
+            id: "wave9-money", name: "Money & Finance — June 2026", icon: "", type: "finance",
             desc: "Tools to budget, save, and understand your money.",
             sites: [
                 { n: "Wise", u: "https://wise.com", d: "Send money abroad at the real exchange rate with tiny, transparent fees. A multi-currency account and card that beat the banks. Borderless by design.", l: "Free account, low fees", s: "Expat & freelancer 2026", k: "money transfer currency wise international fees card bank" },
@@ -123,7 +123,7 @@
 
         // ─── 10. Health & Life ───────────────────────────────────────────
         {
-            id: "wave9-life", name: "🌿 Health & Life — June 2026", icon: "🌿", type: "life",
+            id: "wave9-life", name: "Health & Life — June 2026", icon: "", type: "life",
             desc: "Tools for a calmer, healthier day-to-day.",
             sites: [
                 { n: "Insight Timer", u: "https://insighttimer.com", d: "The largest free library of guided meditations, sleep stories, and calming music — over 200,000 tracks. No paywall on the core experience.", l: "Free + optional Plus", s: "Meditation pick 2026", k: "meditation sleep mindfulness insight timer calm free relax" },

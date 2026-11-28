@@ -4,7 +4,7 @@
     const EXTRA8 = [
         // ─── AI Agents & Autonomy ────────────────────────────────────────
         {
-            id: "wave8-agents", name: "🤖 AI Agents — May 2026 Picks", icon: "🤖", type: "agents",
+            id: "wave8-agents", name: "AI Agents — May 2026 Picks", icon: "", type: "agents",
             desc: "Agentic AI that does tasks for you — browse the web, write code, manage your inbox. The 2026 frontier.",
             sites: [
                 {
@@ -32,7 +32,7 @@
 
         // ─── AI Video & Image (2026 frontier) ────────────────────────────
         {
-            id: "wave8-visual", name: "🎬 AI Video & Image — May 2026 Picks", icon: "🎬", type: "visual",
+            id: "wave8-visual", name: "AI Video & Image — May 2026 Picks", icon: "", type: "visual",
             desc: "The state-of-the-art in AI video and image generation as of mid-2026.",
             sites: [
                 {
@@ -60,7 +60,7 @@
 
         // ─── AI Coding (2026 frontier) ───────────────────────────────────
         {
-            id: "wave8-coding", name: "💻 AI Coding — May 2026 Picks", icon: "💻", type: "coding",
+            id: "wave8-coding", name: "AI Coding — May 2026 Picks", icon: "", type: "coding",
             desc: "Editors, agents, and tools that actually ship working code in 2026.",
             sites: [
                 {
@@ -88,7 +88,7 @@
 
         // ─── Knowledge & Notes ───────────────────────────────────────────
         {
-            id: "wave8-knowledge", name: "📚 Knowledge & Notes — May 2026 Picks", icon: "📚", type: "knowledge",
+            id: "wave8-knowledge", name: "Knowledge & Notes — May 2026 Picks", icon: "", type: "knowledge",
             desc: "The new note-taking and knowledge tools winning over Notion users in 2026.",
             sites: [
                 {
@@ -116,7 +116,7 @@
 
         // ─── Creator Tools (mobile-first) ────────────────────────────────
         {
-            id: "wave8-creator", name: "📱 Mobile Creator AI — May 2026 Picks", icon: "📱", type: "creator",
+            id: "wave8-creator", name: "Mobile Creator AI — May 2026 Picks", icon: "", type: "creator",
             desc: "Mobile-first AI tools winning on TikTok and YouTube Shorts in 2026.",
             sites: [
                 {

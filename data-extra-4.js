@@ -3,7 +3,7 @@
 (function () {
     const EXTRA4 = [
         {
-            id: "dev-resources", name: "🛠️ Developer Resources", icon: "🛠️", type: "free",
+            id: "dev-resources", name: "Developer Resources", icon: "", type: "free",
             desc: "Reference docs, learning platforms, API tools, and dev utilities every programmer needs.",
             sites: [
                 { n: "DevDocs", u: "https://devdocs.io", d: "Unified documentation browser for 100+ frameworks and languages. Offline support, fast search.", l: "None", s: "GitHub 35k+ stars" },
@@ -24,7 +24,7 @@
             ]
         },
         {
-            id: "finance-investing", name: "💰 Finance & Investing", icon: "💰", type: "free",
+            id: "finance-investing", name: "Finance & Investing", icon: "", type: "free",
             desc: "Free tools for investing, budgeting, compound interest calculators, and financial education.",
             sites: [
                 { n: "Portfolio Visualizer", u: "https://www.portfoliovisualizer.com", d: "Backtest any investment portfolio. See historical returns, drawdowns, risk metrics.", l: "Free tier available", s: "Investing community" },
@@ -45,7 +45,7 @@
             ]
         },
         {
-            id: "design-ui-tools", name: "🎨 Design & UI Tools", icon: "🎨", type: "free",
+            id: "design-ui-tools", name: "Design & UI Tools", icon: "", type: "free",
             desc: "Free UI kits, icon packs, color tools, font finders, and mockup generators for designers.",
             sites: [
                 { n: "Figma (Free)", u: "https://www.figma.com", d: "Industry-standard UI design tool. 3 projects free, unlimited for students. Replaced Sketch.", l: "Free: 3 projects", s: "Design industry standard" },
@@ -66,7 +66,7 @@
             ]
         },
         {
-            id: "ai-writing-tools", name: "✍️ AI Writing & Content", icon: "✍️", type: "free",
+            id: "ai-writing-tools", name: "AI Writing & Content", icon: "", type: "free",
             desc: "AI writing assistants, grammar checkers, content generators, and copywriting tools.",
             sites: [
                 { n: "Grammarly", u: "https://www.grammarly.com", d: "World's leading writing assistant. Grammar, spelling, tone, and clarity suggestions everywhere.", l: "Free tier; Premium for advanced", s: "Writing standard" },
@@ -87,7 +87,7 @@
             ]
         },
         {
-            id: "career-jobs", name: "💼 Career & Job Tools", icon: "💼", type: "free",
+            id: "career-jobs", name: "Career & Job Tools", icon: "", type: "free",
             desc: "Job boards, resume builders, interview prep, salary data, and career growth resources.",
             sites: [
                 { n: "LinkedIn", u: "https://www.linkedin.com", d: "Professional network. Job search, company research, networking, skills endorsements.", l: "Free basic; Premium for insights", s: "Professional community" },
@@ -108,7 +108,7 @@
             ]
         },
         {
-            id: "security-privacy", name: "🔒 Security & Privacy", icon: "🔒", type: "privacy",
+            id: "security-privacy", name: "Security & Privacy", icon: "", type: "privacy",
             desc: "Check if you've been hacked, secure your passwords, audit your digital footprint — all free.",
             sites: [
                 { n: "Have I Been Pwned", u: "https://haveibeenpwned.com", d: "Check if your email or password appeared in a data breach. 14B+ breached accounts indexed.", l: "None", s: "Security community standard" },

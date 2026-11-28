@@ -3,7 +3,7 @@
 (function () {
     const EXTRA6 = [
         {
-            id: "april-2026-picks", name: "🆕 April 2026 New Picks", icon: "🆕", type: "free",
+            id: "april-2026-picks", name: "April 2026 New Picks", icon: "", type: "free",
             desc: "The freshest, most powerful websites added April 2026 — trending on X, Reddit, and ProductHunt right now.",
             sites: [
                 { n: "Grok (xAI)", u: "https://grok.x.ai", d: "Elon Musk's xAI chatbot. Real-time X (Twitter) integration, image generation, and no-guardrails mode. Rivals GPT-4o.", l: "Free tier via X", s: "Trending April 2026", k: "ai chatbot gpt llm xai twitter elon musk" },

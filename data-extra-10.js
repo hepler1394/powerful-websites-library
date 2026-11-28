@@ -7,7 +7,7 @@
     const EXTRA10 = [
         // ─── 1. AI Chat & Models ─────────────────────────────────────────
         {
-            id: "wave10-chat", name: "🤖 AI Chat & Models — June 2026", icon: "🤖", type: "agents",
+            id: "wave10-chat", name: "AI Chat & Models — June 2026", icon: "", type: "agents",
             desc: "Frontier chat models and playgrounds worth a tab in mid-2026.",
             sites: [
                 { n: "Qwen Chat", u: "https://chat.qwen.ai", d: "Alibaba's Qwen models in a clean free chat — strong coding, long context, image and doc understanding, and a web-search mode. A genuinely good free alternative.", l: "Free", s: "Open-model crowd 2026", k: "ai chat qwen alibaba free coding long context open model" },
@@ -20,7 +20,7 @@
 
         // ─── 2. AI Answer Engines ────────────────────────────────────────
         {
-            id: "wave10-search", name: "🔎 AI Answer Engines — June 2026", icon: "🔎", type: "agents",
+            id: "wave10-search", name: "AI Answer Engines — June 2026", icon: "", type: "agents",
             desc: "Search that actually answers — with sources you can check.",
             sites: [
                 { n: "Felo", u: "https://felo.ai", d: "A free Perplexity-style answer engine that's strong on multilingual search and auto-builds a mind-map or slide deck from your results. Surprisingly polished.", l: "Free tier + Pro", s: "Perplexity alt 2026", k: "ai search answer engine felo perplexity alternative free sources mindmap" },
@@ -33,7 +33,7 @@
 
         // ─── 3. AI Coding & Agents ───────────────────────────────────────
         {
-            id: "wave10-agents", name: "🧑‍💻 AI Coding & Agents — June 2026", icon: "🧑‍💻", type: "agents",
+            id: "wave10-agents", name: "AI Coding & Agents — June 2026", icon: "", type: "agents",
             desc: "More of the coding-agent wave devs are shipping with.",
             sites: [
                 { n: "Windsurf", u: "https://windsurf.com", d: "An agentic AI IDE (formerly Codeium) whose 'Cascade' flow keeps full context of your project and edits across files autonomously. A real Cursor rival.", l: "Free tier + Pro", s: "AI IDE pick 2026", k: "ai code editor windsurf codeium cascade agent ide cursor alternative" },
@@ -46,7 +46,7 @@
 
         // ─── 4. Notes & Knowledge ────────────────────────────────────────
         {
-            id: "wave10-pkm", name: "🧠 Notes & Knowledge — June 2026", icon: "🧠", type: "productivity",
+            id: "wave10-pkm", name: "Notes & Knowledge — June 2026", icon: "", type: "productivity",
             desc: "Fresh PKM apps beyond Notion and Obsidian.",
             sites: [
                 { n: "Capacities", u: "https://capacities.io", d: "An object-based note app where everything is a typed card — people, books, ideas — that link together. A more structured take on networked notes.", l: "Free tier + Pro", s: "PKM crowd 2026", k: "notes pkm capacities objects cards networked knowledge structured" },
@@ -59,7 +59,7 @@
 
         // ─── 5. AI Meetings & Focus ──────────────────────────────────────
         {
-            id: "wave10-meetings", name: "🎙️ AI Meetings & Focus — June 2026", icon: "🎙️", type: "productivity",
+            id: "wave10-meetings", name: "AI Meetings & Focus — June 2026", icon: "", type: "productivity",
             desc: "Capture conversations and protect your time.",
             sites: [
                 { n: "Fathom", u: "https://fathom.video", d: "An AI notetaker that records, transcribes, and summarizes your calls free — with instant action items synced to your CRM. Genuinely useful free tier.", l: "Free + paid", s: "Sales/ops crowd 2026", k: "ai meeting notes fathom transcribe summary zoom recorder free action items" },
@@ -72,7 +72,7 @@
 
         // ─── 6. Docs & Writing ───────────────────────────────────────────
         {
-            id: "wave10-writing", name: "✍️ Docs & Writing — June 2026", icon: "✍️", type: "productivity",
+            id: "wave10-writing", name: "Docs & Writing — June 2026", icon: "", type: "productivity",
             desc: "Better tools for writing, papers, and slides.",
             sites: [
                 { n: "Typst", u: "https://typst.app", d: "A modern LaTeX replacement — write beautiful papers and PDFs with a clean syntax that compiles instantly in the browser. Academic writing without the pain.", l: "Free tier + Pro", s: "Academics 2026", k: "writing typst latex alternative papers pdf typesetting academic free" },
@@ -85,7 +85,7 @@
 
         // ─── 7. UI Components & Design ───────────────────────────────────
         {
-            id: "wave10-ui", name: "🧩 UI Components & Design — June 2026", icon: "🧩", type: "design",
+            id: "wave10-ui", name: "UI Components & Design — June 2026", icon: "", type: "design",
             desc: "Copy-paste component libraries devs are leaning on.",
             sites: [
                 { n: "shadcn/ui", u: "https://ui.shadcn.com", d: "Not a dependency — beautifully designed components you copy into your project and own. The pattern that took over React UI in 2026.", l: "Free / open source", s: "React standard 2026", k: "ui components shadcn react tailwind radix copy paste design free open source" },
@@ -98,7 +98,7 @@
 
         // ─── 8. Developer Utilities ──────────────────────────────────────
         {
-            id: "wave10-devtools", name: "🛠️ Developer Utilities — June 2026", icon: "🛠️", type: "developer",
+            id: "wave10-devtools", name: "Developer Utilities — June 2026", icon: "", type: "developer",
             desc: "Tiny no-login tools that save you a dozen Google searches.",
             sites: [
                 { n: "IT Tools", u: "https://it-tools.tech", d: "One open-source page with 100+ dev utilities — token generators, encoders, converters, formatters, crontab parsers. Bookmark it and never search again.", l: "Free / open source", s: "Dev staple 2026", k: "developer tools it-tools converters encoders formatters utilities free open source" },
@@ -111,7 +111,7 @@
 
         // ─── 9. Free Backend & Infra ─────────────────────────────────────
         {
-            id: "wave10-infra", name: "☁️ Free Backend & Infra — June 2026", icon: "☁️", type: "developer",
+            id: "wave10-infra", name: "Free Backend & Infra — June 2026", icon: "", type: "developer",
             desc: "Generous free tiers to ship a real app for $0.",
             sites: [
                 { n: "Neon", u: "https://neon.tech", d: "Serverless Postgres that branches like git and scales to zero — spin up a database in seconds with a real free tier. The modern Postgres host.", l: "Free tier + pay-go", s: "Builders 2026", k: "database postgres neon serverless branching free tier backend infra" },
@@ -124,7 +124,7 @@
 
         // ─── 10. Free Design Assets ──────────────────────────────────────
         {
-            id: "wave10-assets", name: "🎨 Free Design Assets — June 2026", icon: "🎨", type: "design",
+            id: "wave10-assets", name: "Free Design Assets — June 2026", icon: "", type: "design",
             desc: "Icons, fonts, colors, and backgrounds — free for any project.",
             sites: [
                 { n: "Lucide", u: "https://lucide.dev", d: "1500+ clean, consistent open-source icons with packages for React, Vue, Svelte and more. The community fork that became the default icon set.", l: "Free / open source", s: "Dev standard 2026", k: "icons lucide open source svg react vue feather fork design free" },

@@ -3,7 +3,7 @@
 (function () {
     const EXTRA = [
         {
-            id: "ai-music-audio", name: "AI Music & Audio", icon: "🎵", type: "free",
+            id: "ai-music-audio", name: "AI Music & Audio", icon: "", type: "free",
             desc: "Generate full songs, split tracks, clone voices, and create studio-quality audio with AI — all free.",
             sites: [
                 { n: "Suno AI", u: "https://suno.com", d: "Generate radio-quality songs with lyrics from a text prompt. The most viral AI music tool ever made.", l: "Free: 50 credits/day", s: "Viral on Instagram & X" },
@@ -24,7 +24,7 @@
             ]
         },
         {
-            id: "design-creative", name: "Design & Creative Tools", icon: "🎨", type: "free",
+            id: "design-creative", name: "Design & Creative Tools", icon: "", type: "free",
             desc: "3D design, motion graphics, illustrations, color tools, and creative utilities — all free.",
             sites: [
                 { n: "Spline", u: "https://spline.design", d: "Design interactive 3D objects in your browser. Export to web, React, or video. Used by top teams.", l: "Free tier available", s: "Viral on X & Instagram" },
@@ -50,7 +50,7 @@
             ]
         },
         {
-            id: "dev-utilities", name: "Developer Utilities", icon: "💻", type: "free",
+            id: "dev-utilities", name: "Developer Utilities", icon: "", type: "free",
             desc: "Code tools, regex testers, API testing, converters, and dev utilities — all free in your browser.",
             sites: [
                 { n: "Transform.tools", u: "https://transform.tools", d: "Convert between 30+ data formats — JSON to TypeScript, HTML to JSX, CSS to JS, and more.", l: "None", s: "GitHub trending" },
@@ -76,7 +76,7 @@
             ]
         },
         {
-            id: "finance-life", name: "Finance & Life Tools", icon: "💰", type: "free",
+            id: "finance-life", name: "Finance & Life Tools", icon: "", type: "free",
             desc: "Money tracking, virtual cards, document signing, price alerts, and life-improving utilities.",
             sites: [
                 { n: "Privacy.com", u: "https://privacy.com", d: "Create virtual credit card numbers for online shopping. Stops unwanted charges forever.", l: "US only; limits on free", s: "Viral Reddit & X" },
@@ -102,7 +102,7 @@
             ]
         },
         {
-            id: "hidden-gems", name: "Hidden Gems & Utilities", icon: "💎", type: "free",
+            id: "hidden-gems", name: "Hidden Gems & Utilities", icon: "", type: "free",
             desc: "Unique, lesser-known tools that feel like cheats — viral on Reddit, Instagram reels, and X threads.",
             sites: [
                 { n: "12ft.io", u: "https://12ft.io", d: "Prepend 12ft.io/ to any URL to bypass soft paywalls. Works on most news sites instantly.", l: "None", s: "Viral Reddit & Instagram" },
@@ -128,7 +128,7 @@
             ]
         },
         {
-            id: "ai-writing-research", name: "AI Writing & Research", icon: "✍️", type: "free",
+            id: "ai-writing-research", name: "AI Writing & Research", icon: "", type: "free",
             desc: "AI-powered writing assistants, research tools, summarizers, and content generators.",
             sites: [
                 { n: "Claude.ai", u: "https://claude.ai", d: "Anthropic's Claude — 200k token context window. Best for long documents, nuanced writing, coding.", l: "Free tier available", s: "Viral on X AI community" },
@@ -154,7 +154,7 @@
             ]
         },
         {
-            id: "productivity-focus", name: "Productivity & Focus", icon: "⚡", type: "free",
+            id: "productivity-focus", name: "Productivity & Focus", icon: "", type: "free",
             desc: "Timers, note-taking, task management, automation, and focus tools to get more done.",
             sites: [
                 { n: "Notion", u: "https://notion.so", d: "All-in-one workspace for notes, wikis, tasks, and databases. The internet's favorite productivity app.", l: "Free: limited blocks for teams", s: "Found via research" },
@@ -180,7 +180,7 @@
             ]
         },
         {
-            id: "cybersecurity-privacy", name: "Cybersecurity & Privacy", icon: "🔐", type: "free",
+            id: "cybersecurity-privacy", name: "Cybersecurity & Privacy", icon: "", type: "free",
             desc: "Security tools, privacy browsers, password managers, breach checkers, and anonymity tools.",
             sites: [
                 { n: "Have I Been Pwned", u: "https://haveibeenpwned.com", d: "Check if your email or phone has been in any known data breach. The essential security check.", l: "None", s: "Viral on Instagram security reels" },
@@ -206,7 +206,7 @@
             ]
         },
         {
-            id: "learning-education", name: "Learning & Education", icon: "📚", type: "edu",
+            id: "learning-education", name: "Learning & Education", icon: "", type: "edu",
             desc: "Free world-class education — full university courses, coding bootcamps, language learning, and more.",
             sites: [
                 { n: "Khan Academy", u: "https://khanacademy.org", d: "World-class K-12 education in math, science, computing, and history. 100% free forever.", l: "None", s: "Found via research" },
@@ -232,7 +232,7 @@
             ]
         },
         {
-            id: "movies-piracy", name: "Movies & TV (Piracy)", icon: "🎥", type: "piracy",
+            id: "movies-piracy", name: "Movies & TV (Piracy)", icon: "", type: "piracy",
             desc: "Stream movies and TV shows free. Use a VPN and adblocker for best safety.",
             sites: [
                 { n: "Cineby", u: "https://cineby.app", d: "Best free streamer — Netflix-like UI, auto-next episodes, subtitles, zero intrusive ads.", l: "Adblocker recommended", s: "Top Pick" },
@@ -258,7 +258,7 @@
             ]
         },
         {
-            id: "sports-streaming", name: "Sports Streaming", icon: "⚽", type: "sports",
+            id: "sports-streaming", name: "Sports Streaming", icon: "", type: "sports",
             desc: "Watch NFL, NBA, UFC, soccer, F1, and more live — free sports streams. Use a VPN and adblocker.",
             sites: [
                 { n: "Buffstream", u: "https://ms.buffstream.io", d: "Reliable streams for NFL, NBA, MLB, NHL, MMA, boxing. Minimal ads, good quality.", l: "VPN + Adblocker", s: "Top Pick" },
@@ -284,7 +284,7 @@
             ]
         },
         {
-            id: "browser-power-tools", name: "🌟 Browser Power Tools", icon: "⚡", type: "free",
+            id: "browser-power-tools", name: "Browser Power Tools", icon: "", type: "free",
             desc: "Extensions, browser tricks, and power-user tools that make every tab faster and smarter.",
             sites: [
                 { n: "Momentum", u: "https://momentumdash.com", d: "Replace your new tab with a beautiful dashboard — focus, weather, to-do, and daily inspiration.", l: "Free tier available", s: "Viral on Instagram productivity reels" },

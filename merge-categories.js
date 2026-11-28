@@ -96,12 +96,12 @@
 
     // ─── RENAME MAP ── (applied after merge)
     const RENAME = {
-        "ai-music-audio": { name: "AI Voice & Audio", icon: "🎙️", desc: "Generate music, clone voices, split tracks, and create studio-quality audio with AI." },
-        "local-ai-tools": { name: "AI Coding & Dev Tools", icon: "💻", desc: "AI-powered coding assistants, local LLM runners, and developer-focused AI tools." },
-        "finance-investing": { name: "Finance & Career", icon: "💰", desc: "Money tracking, investing, job search, career tools, and financial utilities." },
-        "open-source-alts": { name: "More Tools & Resources", icon: "🌍", desc: "Open source, crypto, SEO, social media, travel, food, health, science, and more." },
-        "privacy-security": { name: "Privacy & Security", icon: "🔒", desc: "VPNs, ad blockers, privacy browsers, password managers, encryption, and security tools." },
-        "design-creative": { name: "Design & Creative", icon: "🎨", desc: "Design tools, video editing, photography, 3D, motion graphics, creators tools, and more." },
+        "ai-music-audio": { name: "AI Voice & Audio", icon: "", desc: "Generate music, clone voices, split tracks, and create studio-quality audio with AI." },
+        "local-ai-tools": { name: "AI Coding & Dev Tools", icon: "", desc: "AI-powered coding assistants, local LLM runners, and developer-focused AI tools." },
+        "finance-investing": { name: "Finance & Career", icon: "", desc: "Money tracking, investing, job search, career tools, and financial utilities." },
+        "open-source-alts": { name: "More Tools & Resources", icon: "", desc: "Open source, crypto, SEO, social media, travel, food, health, science, and more." },
+        "privacy-security": { name: "Privacy & Security", icon: "", desc: "VPNs, ad blockers, privacy browsers, password managers, encryption, and security tools." },
+        "design-creative": { name: "Design & Creative", icon: "", desc: "Design tools, video editing, photography, 3D, motion graphics, creators tools, and more." },
     };
 
     // ─── Step 1: Deduplicate categories with same id ───

@@ -3,7 +3,7 @@
 (function () {
     const EXTRA5 = [
         {
-            id: "open-source-alts", name: "🐧 Open Source Alternatives", icon: "🐧", type: "free",
+            id: "open-source-alts", name: "Open Source Alternatives", icon: "", type: "free",
             desc: "Free, open-source alternatives to expensive commercial software. Community-driven and privacy-respecting.",
             sites: [
                 { n: "GIMP", u: "https://www.gimp.org", d: "The classic open-source alternative to Photoshop. Powerful image editor extensible with plugins.", l: "None", s: "Open Source Standard" },
@@ -29,7 +29,7 @@
             ]
         },
         {
-            id: "seo-marketing", name: "📈 SEO & Marketing", icon: "📈", type: "free",
+            id: "seo-marketing", name: "SEO & Marketing", icon: "", type: "free",
             desc: "Free tools for site analytics, keyword research, SEO health checks, and digital marketing.",
             sites: [
                 { n: "Google Search Console", u: "https://search.google.com/search-console", d: "Tools to measure your site's Search traffic and performance, fix issues, and make your site shine.", l: "None", s: "SEO Essential" },
@@ -55,7 +55,7 @@
             ]
         },
         {
-            id: "remote-work", name: "🌍 Remote Work & Travel", icon: "🌍", type: "free",
+            id: "remote-work", name: "Remote Work & Travel", icon: "", type: "free",
             desc: "Tools for digital nomads, remote workers, time zone calculators, and remote collaboration.",
             sites: [
                 { n: "Nomad List", u: "https://nomadlist.com", d: "Best places to live and work remotely. Compares cost of living, internet speed, weather, and safety.", l: "Free to browse data", s: "Digital Nomad Hub" },
@@ -81,7 +81,7 @@
             ]
         },
         {
-            id: "everyday-utilities", name: "🔧 Everyday Utilities", icon: "🔧", type: "free",
+            id: "everyday-utilities", name: "Everyday Utilities", icon: "", type: "free",
             desc: "Format converters, file organizers, temp emails, and quick web utilities for daily tasks.",
             sites: [
                 { n: "PDF24 Tools", u: "https://tools.pdf24.org", d: "Free and easy-to-use online PDF tools that make you more productive. Merge, compress, and edit PDFs.", l: "100% Free", s: "PDF Utilities" },
@@ -107,7 +107,7 @@
             ]
         },
         {
-            id: "space-science", name: "🚀 Space & Science", icon: "🚀", type: "edu",
+            id: "space-science", name: "Space & Science", icon: "", type: "edu",
             desc: "Explore space, read science papers, track flights, and visualize weather patterns.",
             sites: [
                 { n: "NASA", u: "https://www.nasa.gov", d: "Explore the universe and discover our home planet with NASA's vast collection of images, news, and data.", l: "None", s: "Space Agency" },

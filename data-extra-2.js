@@ -2,7 +2,7 @@ if (!window.DATA) window.DATA = [];
 
 window.DATA.push(
     {
-        id: "game-emulators", name: "🎮 Game Emulators", icon: "🎮", type: "free",
+        id: "game-emulators", name: "Game Emulators", icon: "", type: "free",
         desc: "Play classic console and arcade games directly in your browser or download top emulators.",
         sites: [
             { n: "RetroGames.cc", u: "https://www.retrogames.cc/", d: "Play thousands of classic retro games from NES, SNES, Genesis, and Arcade directly in your browser.", l: "Adblocker recommended", s: "Top Pick" },
@@ -28,7 +28,7 @@ window.DATA.push(
         ]
     },
     {
-        id: "app-stores-apk", name: "📱 App Stores & APKs", icon: "📱", type: "free",
+        id: "app-stores-apk", name: "App Stores & APKs", icon: "", type: "free",
         desc: "Alternative app stores and sites to download Android APK files safely.",
         sites: [
             { n: "F-Droid", u: "https://f-droid.org/", d: "Installable catalogue of Free and Open Source Software (FOSS) applications for the Android platform.", l: "FOSS only", s: "Privacy Focused" },
@@ -49,7 +49,7 @@ window.DATA.push(
         ]
     },
     {
-        id: "ai-image-gen", name: "🤖 AI Image Gen", icon: "🎨", type: "ai",
+        id: "ai-image-gen", name: "AI Image Gen", icon: "", type: "ai",
         desc: "Generate stunning images, art, and assets using cutting-edge AI models.",
         sites: [
             { n: "Midjourney", u: "https://www.midjourney.com/", d: "Industry-leading AI image generator known for artistic quality and photorealism. Operates via Discord.", l: "Paid subscription", s: "Top Tier" },
@@ -75,7 +75,7 @@ window.DATA.push(
         ]
     },
     {
-        id: "video-editing", name: "🎬 Video Editing & Creation", icon: "🎥", type: "free",
+        id: "video-editing", name: "Video Editing & Creation", icon: "", type: "free",
         desc: "Free video editors, VFX tools, and AI video generators.",
         sites: [
             { n: "CapCut", u: "https://www.capcut.com/", d: "The best free video editor for short-form content. Packed with transitions, effects, and AI tools.", l: "Watermark on pro features", s: "TikTok Standard" },
@@ -96,12 +96,12 @@ window.DATA.push(
             { n: "Natron", u: "https://NatronGitHub.github.io/", d: "Open-source compositor for VFX and motion graphics. Alternative to After Effects.", l: "FOSS", s: "VFX Tool" },
             { n: "Shotcut", u: "https://shotcut.org/", d: "Free, open source, cross-platform video editor with broad format support.", l: "FOSS", s: "Solid Alternative" },
             { n: "Blender", u: "https://www.blender.org/", d: "Not just for 3D—it has a highly capable built-in non-linear video sequence editor.", l: "FOSS", s: "All-in-one" },
-            { n: " Runway Gen-3 Alpha", u: "https://runwayml.com/", d: "High fidelity, fast, controllable video generation model.", l: "Paid", s: "VFX Grade" },
+            { n: "Runway Gen-3 Alpha", u: "https://runwayml.com/", d: "High fidelity, fast, controllable video generation model.", l: "Paid", s: "VFX Grade" },
             { n: "HeyGen", u: "https://www.heygen.com/", d: "AI video creator making professional studio-quality spokesperson videos.", l: "Freemium", s: "Marketing AI" }
         ]
     },
     {
-        id: "web3-crypto", name: "🌐 Web3 & Crypto", icon: "🪙", type: "tech",
+        id: "web3-crypto", name: "Web3 & Crypto", icon: "", type: "tech",
         desc: "Tools, trackers, and platforms for cryptocurrency, DeFi, and blockchain.",
         sites: [
             { n: "CoinGecko", u: "https://www.coingecko.com/", d: "The best independent cryptocurrency data aggregator and price tracker.", l: "Free", s: "Top Tracker" },
@@ -122,7 +122,7 @@ window.DATA.push(
         ]
     },
     {
-        id: "data-research", name: "📊 Data & Research", icon: "📈", type: "edu",
+        id: "data-research", name: "Data & Research", icon: "", type: "edu",
         desc: "Databases, research papers, demographics, and data visualization tools.",
         sites: [
             { n: "Our World in Data", u: "https://ourworldindata.org/", d: "Research and data to make progress against the world’s largest problems.", l: "Open Access", s: "Global Stats" },
@@ -143,7 +143,7 @@ window.DATA.push(
         ]
     },
     {
-        id: "music-streaming", name: "🎵 Music Discovery", icon: "🎧", type: "free",
+        id: "music-streaming", name: "Music Discovery", icon: "", type: "free",
         desc: "Discover new music, convert playlists, stream for free, and download audio.",
         sites: [
             { n: "Suno AI", u: "https://suno.com/", d: "Create full, radio-quality songs from a simple text prompt. Best-in-class music generation.", l: "Daily free credits", s: "AI Music Leader" },
@@ -169,7 +169,7 @@ window.DATA.push(
         ]
     },
     {
-        id: "photography-image", name: "📸 Photography & Image Tools", icon: "📷", type: "tech",
+        id: "photography-image", name: "Photography & Image Tools", icon: "", type: "tech",
         desc: "Remove backgrounds, upscale images, compress photos, and edit pictures for free.",
         sites: [
             { n: "Remove.bg", u: "https://www.remove.bg/", d: "Instantly remove the background from any photo automatically using AI.", l: "Free low-res", s: "Essential Tool" },
@@ -190,7 +190,7 @@ window.DATA.push(
         ]
     },
     {
-        id: "maps-travel", name: "🗺️ Maps & Travel Tools", icon: "📍", type: "edu",
+        id: "maps-travel", name: "Maps & Travel Tools", icon: "", type: "edu",
         desc: "Interactive maps, flight trackers, secret hotel deals, and geography tools.",
         sites: [
             { n: "Flightradar24", u: "https://www.flightradar24.com/", d: "Live global flight tracking. Click on any plane in the sky to see its origin, destination, and altitude.", l: "Freemium", s: "Live Tracker" },
@@ -211,7 +211,7 @@ window.DATA.push(
         ]
     },
     {
-        id: "food-recipe", name: "🍕 Food & Recipe Sites", icon: "🍳", type: "edu",
+        id: "food-recipe", name: "Food & Recipe Sites", icon: "", type: "edu",
         desc: "Find recipes by ingredient, meal prep guides, and cooking tools.",
         sites: [
             { n: "Supercook", u: "https://www.supercook.com/", d: "Input the random ingredients you have left in your fridge, and it tells you exactly what recipes you can make.", l: "None", s: "Zero Waste" },
@@ -232,7 +232,7 @@ window.DATA.push(
         ]
     },
     {
-        id: "health-fitness", name: "💪 Health & Fitness Apps", icon: "🏋️", type: "free",
+        id: "health-fitness", name: "Health & Fitness Apps", icon: "", type: "free",
         desc: "Workout generators, macro trackers, and anatomical guides.",
         sites: [
             { n: "MuscleWiki", u: "https://musclewiki.com/", d: "Click on the exact muscle you want to work out on a 3D model, and it shows you gifs of exercises targeting it.", l: "None", s: "Visual App" },
@@ -253,7 +253,7 @@ window.DATA.push(
         ]
     },
     {
-        id: "social-media", name: "🎯 Social Media Tools", icon: "📱", type: "tech",
+        id: "social-media", name: "Social Media Tools", icon: "", type: "tech",
         desc: "Planners, tag generators, and anon viewing tools.",
         sites: [
             { n: "Buffer", u: "https://buffer.com/", d: "Schedule posts across multiple social networks. The free tier is excellent for personal brands.", l: "Free tier exists", s: "Social Scheduler" },
@@ -274,7 +274,7 @@ window.DATA.push(
         ]
     },
     {
-        id: "file-conversion", name: "🧰 File Conversion", icon: "📁", type: "tech",
+        id: "file-conversion", name: "File Conversion", icon: "", type: "tech",
         desc: "Format converters, PDF tools, and file compressors.",
         sites: [
             { n: "CloudConvert", u: "https://cloudconvert.com/", d: "Convert anything to anything. Supports 200+ formats (audio, video, document, ebook, image).", l: "25 conversions/day free", s: "Must Have" },
@@ -295,7 +295,7 @@ window.DATA.push(
         ]
     },
     {
-        id: "books-reading", name: "📖 Books & Reading", icon: "📚", type: "edu",
+        id: "books-reading", name: "Books & Reading", icon: "", type: "edu",
         desc: "Free ebooks, public domain literature, speed reading, and book trackers.",
         sites: [
             { n: "Project Gutenberg", u: "https://www.gutenberg.org/", d: "Library of over 70,000 free eBooks. Focuses on older works where US copyright has expired.", l: "None", s: "Public Domain" },

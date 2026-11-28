@@ -4,7 +4,7 @@
     const EXTRA7 = [
         // ─── LLMs & AI ───────────────────────────────────────────────
         {
-            id: "wave7-llm", name: "🤖 LLMs & AI — April 2026 Picks", icon: "🤖", type: "llm",
+            id: "wave7-llm", name: "LLMs & AI — April 2026 Picks", icon: "", type: "llm",
             desc: "The best new AI chatbots and language models dropped in 2026 — open-weight, free-tier, and production-ready.",
             sites: [
                 {
@@ -36,7 +36,7 @@
 
         // ─── Creators ────────────────────────────────────────────────
         {
-            id: "wave7-creator", name: "🎨 Creator Tools — April 2026 Picks", icon: "🎨", type: "creator",
+            id: "wave7-creator", name: "Creator Tools — April 2026 Picks", icon: "", type: "creator",
             desc: "AI-powered creator tools taking over YouTube, TikTok, and podcasting in 2026.",
             sites: [
                 {
@@ -72,7 +72,7 @@
 
         // ─── Privacy ─────────────────────────────────────────────────
         {
-            id: "wave7-privacy", name: "🔒 Privacy Tools — April 2026 Picks", icon: "🔒", type: "privacy",
+            id: "wave7-privacy", name: "Privacy Tools — April 2026 Picks", icon: "", type: "privacy",
             desc: "Essential privacy infrastructure that should be part of everyone's digital life in 2026.",
             sites: [
                 {
@@ -96,7 +96,7 @@
 
         // ─── Ad Blockers ─────────────────────────────────────────────
         {
-            id: "wave7-adblock", name: "🚫 Ad Blockers — April 2026 Essentials", icon: "🚫", type: "adblock",
+            id: "wave7-adblock", name: "Ad Blockers — April 2026 Essentials", icon: "", type: "adblock",
             desc: "The essential ad-blocking stack for 2026 — browser extensions, DNS-level blocking, and YouTube sponsor skipping.",
             sites: [
                 {

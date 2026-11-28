@@ -3,7 +3,7 @@
 (function () {
     const EXTRA3 = [
         {
-            id: "ai-frontier-2026", name: "🔥 AI Frontier 2026", icon: "🔥", type: "llm",
+            id: "ai-frontier-2026", name: "AI Frontier 2026", icon: "", type: "llm",
             desc: "The most powerful, newest AI models and tools launching in 2025-2026. The cutting edge.",
             sites: [
                 { n: "Grok 3 (xAI)", u: "https://grok.x.ai", d: "Elon Musk's xAI model. Grok 3 beats GPT-4o and Claude on reasoning benchmarks. Real-time X data.", l: "Free on X Premium", s: "Viral X launch Feb 2025" },
@@ -19,7 +19,7 @@
             ]
         },
         {
-            id: "ai-coding-dev", name: "💻 AI Coding Tools 2026", icon: "💻", type: "free",
+            id: "ai-coding-dev", name: "AI Coding Tools 2026", icon: "", type: "free",
             desc: "AI pair programmers, code editors, and automated dev agents reshaping software development.",
             sites: [
                 { n: "Cursor AI", u: "https://cursor.sh", d: "The AI-first code editor. Tab-complete entire functions, chat with your codebase, debug with AI.", l: "Free: 2000 completions; Pro $20/mo", s: "Viral X developer community" },
@@ -35,7 +35,7 @@
             ]
         },
         {
-            id: "ai-agents-2026", name: "🤖 AI Agents & Automation", icon: "⚡", type: "agent",
+            id: "ai-agents-2026", name: "AI Agents & Automation", icon: "", type: "agent",
             desc: "Autonomous AI agents that browse, code, research, and complete tasks while you sleep.",
             sites: [
                 { n: "Manus AI", u: "https://manus.im", d: "World's most viral AI agent. Autonomous computer-use agent — it browses, codes, researches for you.", l: "Invite-based as of Feb 2025", s: "Went viral overnight March 2025" },
@@ -51,7 +51,7 @@
             ]
         },
         {
-            id: "ai-video-2026", name: "🎬 AI Video Generation 2026", icon: "🎥", type: "free",
+            id: "ai-video-2026", name: "AI Video Generation 2026", icon: "", type: "free",
             desc: "Text-to-video and video editing AI — the newest wave of cinematic AI video tools for 2026.",
             sites: [
                 { n: "Sora (OpenAI)", u: "https://sora.com", d: "OpenAI's text-to-video AI. Generate cinematic 1080p videos from a text prompt. Industry-changing.", l: "ChatGPT Plus/Pro subscribers", s: "Launched Dec 2024, went viral" },
@@ -67,7 +67,7 @@
             ]
         },
         {
-            id: "ai-image-2026", name: "🎨 AI Image Gen 2026", icon: "🖌️", type: "free",
+            id: "ai-image-2026", name: "AI Image Gen 2026", icon: "", type: "free",
             desc: "The newest, most powerful AI image generators released in 2025-2026.",
             sites: [
                 { n: "Flux 1.1 Pro Ultra", u: "https://replicate.com/black-forest-labs/flux-1.1-pro-ultra", d: "Black Forest Labs' FLUX model dominates AI art quality. Better than Midjourney for photorealism.", l: "API credits needed", s: "Viral X AI image community 2024" },
@@ -83,7 +83,7 @@
             ]
         },
         {
-            id: "ai-voice-audio", name: "🎙️ AI Voice & Audio 2026", icon: "🎙️", type: "free",
+            id: "ai-voice-audio", name: "AI Voice & Audio 2026", icon: "", type: "free",
             desc: "Clone voices, generate speech, remove noise, and create AI music — the latest audio AI tools.",
             sites: [
                 { n: "ElevenLabs v3", u: "https://elevenlabs.io", d: "ElevenLabs now does dubbing, sound effects, and audiobook generation. Best voice AI period.", l: "Free: 10k chars/month", s: "Industry standard 2025" },
@@ -99,7 +99,7 @@
             ]
         },
         {
-            id: "local-ai-tools", name: "🏠 Run AI Locally (Free)", icon: "🏠", type: "free",
+            id: "local-ai-tools", name: "Run AI Locally (Free)", icon: "", type: "free",
             desc: "Run powerful AI models completely free on your own computer — no API keys, no data leaks.",
             sites: [
                 { n: "Ollama", u: "https://ollama.com", d: "Run Llama 3.3, Mistral, DeepSeek R1, Qwen locally with one command. The easiest local AI runner.", l: "Free forever", s: "GitHub 100k+ stars" },
@@ -115,7 +115,7 @@
             ]
         },
         {
-            id: "ai-presentation", name: "📊 AI Presentations & Docs", icon: "📊", type: "free",
+            id: "ai-presentation", name: "AI Presentations & Docs", icon: "", type: "free",
             desc: "AI-powered slide decks, business reports, and document creators — from prompt to polished.",
             sites: [
                 { n: "Gamma App", u: "https://gamma.app", d: "AI presentations in 60 seconds. Best-looking AI slides with real design sense, not templates.", l: "Free: Gamma watermark", s: "Viral Product Hunt launch" },
@@ -131,7 +131,7 @@
             ]
         },
         {
-            id: "ai-website-builders", name: "AI Website Builders 2026", icon: "🌐", type: "free",
+            id: "ai-website-builders", name: "AI Website Builders 2026", icon: "", type: "free",
             desc: "AI that builds complete, deployable websites from text prompts — no code required.",
             sites: [
                 { n: "Framer AI", u: "https://www.framer.com/ai", d: "Describe your site and Framer AI builds it live. Published in seconds. Best AI site quality.", l: "Free with Framer domain", s: "Viral X no-code community" },
@@ -147,7 +147,7 @@
             ]
         },
         {
-            id: "productivity-ai-2026", name: "⚡ AI Productivity 2026", icon: "⚡", type: "free",
+            id: "productivity-ai-2026", name: "AI Productivity 2026", icon: "", type: "free",
             desc: "The smartest new AI tools saving hours every day — meeting notes, email, research, writing.",
             sites: [
                 { n: "Granola AI", u: "https://www.granola.ai", d: "AI meeting notes that stay in the background. Best meeting transcription + enhancement tool 2025.", l: "Free: 25 meetings/month", s: "Viral X productivity 2025" },
