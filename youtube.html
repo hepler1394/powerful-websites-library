@@ -6,16 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#020202">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="YouTube modding channels, ad-free YouTube clients, and complete console modding guides for Wii, Wii U, PS4 11.00 PPPwn/GoldHEN, and Nintendo Switch 1 & Switch 2 recent hacks.">
+  <meta name="description" content="YouTube modding channels, ad-free YouTube clients, and console modding guides for Wii, Wii U, PS4 11.00 PPPwn/GoldHEN, and Nintendo Switch 1 &amp; Switch 2.">
   <link rel="canonical" href="https://www.ntkwebsites.com/youtube.html">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Powerful Free Websites Library">
-  <meta property="og:title" content="YouTube & Console Modding Hub — Wii, Wii U, PS4, Switch 1 & 2">
-  <meta property="og:description" content="Curated YouTube modding channels, ad-free YouTube tools, and homebrew/CFW guides for Wii, Wii U, PS4 hacked, and Nintendo Switch 1 & 2.">
+  <meta property="og:site_name" content="Powerful Websites">
+  <meta property="og:title" content="YouTube &amp; Console Modding Hub — Wii, Wii U, PS4, Switch 1 &amp; 2">
+  <meta property="og:description" content="YouTube modding channels, ad-free YouTube tools, and homebrew and custom firmware guides for Wii, Wii U, PS4 and Nintendo Switch 1 &amp; 2.">
   <meta property="og:url" content="https://www.ntkwebsites.com/youtube.html">
   <meta property="og:image" content="https://www.ntkwebsites.com/assets/hero.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="YouTube & Console Modding Hub — Powerful Websites">
+  <meta name="twitter:title" content="YouTube &amp; Console Modding Hub — Powerful Websites">
+  <meta name="twitter:description" content="YouTube modding channels, ad-free YouTube tools, and homebrew guides for Wii, Wii U, PS4 and Nintendo Switch 1 &amp; 2.">
+  <meta name="twitter:image" content="https://www.ntkwebsites.com/assets/hero.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjZGMyNjI2Ii8+PHBvbHlnb24gcG9pbnRzPSIzNSwyNSA3NSw1MCAzNSw3NSIgZmlsbD0id2hpdGUiLz48L3N2Zz4=">
@@ -23,9 +25,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="reference-desk.css?v=10">
-  <link rel="stylesheet" href="pages.css?v=2">
+  <link rel="stylesheet" href="reference-desk.css?v=11">
+  <link rel="stylesheet" href="pages.css?v=3">
   <style>
+    *, *::before, *::after { box-sizing: border-box; }
     .ym-hero {
       max-width: 1460px;
       margin: 0 auto;
@@ -91,9 +94,13 @@
       border-color: var(--accent);
     }
     .ym-search__glyph {
+      display: grid;
+      place-items: center;
       color: var(--accent);
-      font: 500 24px/1 var(--pw-mono);
+      font-size: 22px;
+      line-height: 1;
     }
+    .pw-icon { display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: -.14em; }
     .ym-search input {
       width: 100%;
       border: 0;
@@ -266,16 +273,16 @@
   </nav>
 
   <header class="ym-hero">
-    <p class="ym-kicker">Living console modding &amp; YouTube index</p>
+    <p class="ym-kicker">Console modding &amp; YouTube index</p>
     <h1 class="ym-title">YouTube &amp; Console<br><em>Modding Hub.</em></h1>
-    <p class="ym-deck">Every active guide, homebrew tool, exploit, emulator, and YouTube modding channel for Nintendo Wii, Wii U, PS4 (9.00 &amp; 11.00 PPPwn / GoldHEN), PS5, and Nintendo Switch 1 &amp; Switch 2 — paired with ad-free YouTube clients and archivers.</p>
+    <p class="ym-deck">Guides, homebrew tools, emulators and YouTube channels for modding the Wii, Wii U, PS4 (9.00 and 11.00 PPPwn, GoldHEN), PS5 and Switch 1 and 2, next to the ad-free YouTube clients and downloaders worth knowing.</p>
     <div class="ym-controls">
       <div class="ym-search" role="search">
-        <span class="ym-search__glyph" aria-hidden="true">⌕</span>
-        <input id="ym-q" type="search" autocomplete="off" spellcheck="false" placeholder="Filter Wii, Wii U, PS4, PPPwn, Switch 2, ReVanced, Modded Warfare..." aria-label="Filter YouTube and console modding sites">
+        <span class="ym-search__glyph" aria-hidden="true"><svg class="pw-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span>
+        <input id="ym-q" type="search" autocomplete="off" spellcheck="false" placeholder="Filter: wii, ps4, switch" aria-label="Filter YouTube and console modding sites">
         <button id="ym-clear" class="ym-search__clear" type="button" hidden>Clear</button>
       </div>
-      <div class="ym-meta-readout"><strong id="ym-shown">0</strong> of <span id="ym-total">0</span> verified resources shown</div>
+      <div class="ym-meta-readout" aria-live="polite"><strong id="ym-shown">0</strong> of <span id="ym-total">0</span> links shown</div>
     </div>
   </header>
 
@@ -294,14 +301,15 @@
     <div id="ym-shelves"></div>
     <div class="ym-empty" id="ym-empty" hidden>
       <strong>No matching guides or channels.</strong>
-      Try a shorter term such as wii, wii u, ps4, pppwn, switch, revanced, or yt-dlp.
+      Try a shorter word such as wii, ps4, pppwn, switch, revanced or yt-dlp.
     </div>
   </main>
 
   <footer class="footer">
-    <p>Powerful Free Websites Library &middot; YouTube &amp; Console Modding Hub &middot; Checked November 2026 &middot; <a href="./">Back to Full Directory</a> &middot; <a href="tools.html">Site Tools</a> &middot; <a href="best-practices.html">Safety Guide</a></p>
+    <p>Powerful Websites &middot; YouTube &amp; console modding hub<span id="ym-checked"></span> &middot; <a href="./">Back to the directory</a> &middot; <a href="tools.html">Site tools</a> &middot; <a href="best-practices.html">Safety guide</a></p>
   </footer>
 
+  <script src="catalog-checked.js"></script>
   <script>
     (function () {
       'use strict';
@@ -337,7 +345,7 @@
             { n: 'USB Loader GX', u: 'https://github.com/wiidev/usbloadergx', d: 'The standard backup loader for Wii and vWii: launches Wii and GameCube games from USB or SD with cover art, Ocarina cheats, and Nintendont integration.', l: 'Requires cIOS d2x installed via wii.hacks.guide', a: 'open', k: 'wii mods usb loader gx backup loader wbfs iso gamecube' },
             { n: 'Nintendont', u: 'https://github.com/FIX94/Nintendont', d: 'Runs GameCube games at native speed on Wii and Wii U from SD or USB, adding memory card emulation, widescreen, and Bluetooth/USB controller support.', l: 'Not an emulator; runs natively on Broadway/Espresso CPU', a: 'open', k: 'wii mods wii u nintendont gamecube loader controller support' },
             { n: 'Wiimmfi', u: 'https://wiimmfi.de', d: 'Replacement Nintendo Wi-Fi Connection server keeping Mario Kart Wii, Super Smash Bros. Brawl, and 100+ Wii/DS games playable online.', l: 'Some games require a 7-day console activation wait against cheaters', a: 'open', k: 'wii mods wiimmfi mario kart wii online servers multiplayer' },
-            { n: 'WiiLink', u: 'https://www.wiilink24.com', d: 'Restores defunct WiiConnect24 channels — Forecast, News, Everybody Votes, Check Mii Out, Nintendo Channel, plus Kirby TV and Food Channel.', l: 'Requires a modded Wii, vWii, or Dolphin Emulator', a: 'open', k: 'wii mods wiilink riiconnect24 wiiconnect24 channels revival' },
+            { n: 'WiiLink', u: 'https://wiilink.ca', d: 'Restores defunct WiiConnect24 channels — Forecast, News, Everybody Votes, Check Mii Out, Nintendo Channel, plus Kirby TV and Food Channel.', l: 'Requires a modded Wii, vWii, or Dolphin Emulator', a: 'open', k: 'wii mods wiilink riiconnect24 wiiconnect24 channels revival' },
             { n: 'CTGP Revolution', u: 'https://www.chadsoft.co.uk', d: '200+ custom tracks, 200cc mode, custom time-trial ghosts, and built-in Wiimmfi online matchmaking for Mario Kart Wii.', l: 'Requires an original Mario Kart Wii disc', a: 'open', k: 'wii mods ctgp revolution mario kart wii custom tracks chadsoft' },
             { n: 'Priiloader', u: 'https://github.com/DacoTaco/priiloader', d: 'Essential Wii and vWii brick protection that loads before the System Menu, enabling region-free discs, Wiimmfi patching, and BootMii recovery.', l: 'Must be installed right after the Homebrew Channel', a: 'open', k: 'wii mods priiloader brick protection region free system menu hacks' },
             { n: 'WiiBrew Wiki', u: 'https://wiibrew.org', d: 'Comprehensive technical encyclopedia of Wii hardware, IOS architecture, exploits, homebrew applications, and development libraries.', l: 'None', a: 'open', k: 'wii mods wiibrew wiki homebrew documentation' },
@@ -369,7 +377,7 @@
           sites: [
             { n: 'PS4 ConsoleMods Wiki', u: 'https://consolemods.org/wiki/PS4:PS4_Mods_Wiki', d: 'Complete PS4 jailbreak reference covering firmware compatibility (5.05, 6.72, 9.00 pOOBs4, 9.00–11.00 PPPwn), GoldHEN, and fake PKG workflows.', l: 'Firmware 11.02+ cannot be downgraded to 11.00 without a prior hardware syscon backup', a: 'open', k: 'ps4 p54 hacked jailbreak consolemods wiki firmware 9.00 11.00 pppwn goldhen' },
             { n: 'PPPwn (PS4 11.00 Kernel Exploit)', u: 'https://github.com/TheOfficialFloW/PPPwn', d: 'PlayStation 4 PPPoE kernel RCE exploit by TheFloW supporting PS4 firmwares up to 11.00 over an Ethernet connection from PC, Raspberry Pi, Luckfox Pico, or router.', l: 'Requires Ethernet PPPoE trigger on each cold boot (Rest Mode preserves GoldHEN)', a: 'open', k: 'ps4 p54 hacked pppwn 11.00 exploit theflow ethernet jailbreak' },
-            { n: 'PPPwn GUI & Loader Tools', u: 'https://github.com/Scene-Collective/ps4-payload-sdk', d: 'Open-source PS4 payload development kit and scene ecosystem used alongside Modded Warfare PPPwn GUI, PPPwn-CPP, and Luckfox Pico auto-loaders.', l: 'Pair with stage2 GoldHEN payload for your exact PS4 firmware', a: 'open', k: 'ps4 p54 hacked pppwn gui modded warfare luckfox payload' },
+            { n: 'PS4 Payload SDK (Scene Collective)', u: 'https://github.com/Scene-Collective/ps4-payload-sdk', d: 'Open-source SDK for writing and building PlayStation 4 payloads, the kind a jailbroken console loads after the exploit runs.', l: 'For developers: it is source code, not a ready-made tool', a: 'open', k: 'ps4 p54 hacked payload sdk scene collective developer pppwn loader' },
             { n: 'GoldHEN (PS4 Homebrew Enabler)', u: 'https://github.com/GoldHEN/GoldHEN', d: 'Essential PS4 homebrew enabler by SiSTR0 adding Package Installer, FTP/binloader servers, 60 FPS game patches, cheats, trophy debug, and Rest Mode support.', l: 'Supports PS4 firmwares 5.05 through 11.00', a: 'open', k: 'ps4 p54 hacked goldhen sistr0 fpkg 60fps cheats homebrew enabler' },
             { n: 'PKG-Zone (PS4 & PS5 Homebrew Store)', u: 'https://pkg-zone.com', d: 'Browser and on-console repository of PS4 and PS5 homebrew PKGs including Apollo Save Tool, Itemzflow Game Manager, PS4-Xplorer, and emulators.', l: 'None', a: 'open', k: 'ps4 p54 ps5 hacked pkg zone homebrew store itemzflow apollo save tool' },
             { n: 'OrbisPatches (PS4 Game Updates)', u: 'https://orbispatches.com', d: 'Database of retail PS4 game title updates showing patch notes, minimum required firmware per patch version, and build metadata.', l: 'Retail update metadata; fake PKGs use remarried patches', a: 'open', k: 'ps4 p54 hacked orbispatches game updates firmware check' },
@@ -395,7 +403,7 @@
             { n: 'DBI Switch Installer', u: 'https://github.com/rashevskyv/dbi/releases', d: 'Fast USB MTP, network, and SD installer and title manager for Nintendo Switch homebrew, updates, and DLC with ticket cleanup.', l: 'Latest releases ship English and Russian builds', a: 'open', k: 'nintendo switch 1 swich dbi installer mtp usb title manager' },
             { n: 'JKSV (Switch Save Manager)', u: 'https://github.com/J-D-K/JKSV', d: 'Full-featured save data backup, restore, and export tool for Nintendo Switch supporting profile, device, BCAT, and cloud/WebDAV sync.', l: 'Requires Atmosphere CFW and Homebrew Menu', a: 'open', k: 'nintendo switch 1 swich jksv save manager backup restore' },
             { n: 'MissionControl (Switch Bluetooth)', u: 'https://github.com/ndeadly/MissionControl', d: 'Atmosphere background sysmodule that lets you pair PS4, PS5 DualSense, Xbox Series, Wii U Pro, and Wiimote controllers natively over Bluetooth on Switch.', l: 'Requires Atmosphere CFW', a: 'open', k: 'nintendo switch 1 swich missioncontrol bluetooth controllers ps4 ps5 xbox' },
-            { n: 'Ryubing (Ryujinx Switch Emulator Fork)', u: 'https://github.com/Ryubing/Ryujinx', d: 'Actively maintained community continuation of the Ryujinx Nintendo Switch emulator for Windows, Linux, and macOS with LDN multiplayer and mod support.', l: 'Requires your own dumped Switch prod.keys, firmware, and games', a: 'open', k: 'nintendo switch 1 swich ryubing ryujinx emulator pc mac linux' }
+            { n: 'Ryubing (Ryujinx Switch Emulator Fork)', u: 'https://ryujinx.app', d: 'Community-maintained continuation of the Ryujinx Nintendo Switch emulator for Windows, Linux and macOS, with LDN multiplayer. The project left GitHub and hosts its own code and downloads.', l: 'Requires your own dumped Switch prod.keys, firmware, and games', a: 'open', k: 'nintendo switch 1 swich ryubing ryujinx emulator pc mac linux' }
           ]
         },
         {
@@ -446,7 +454,9 @@
 
       var ACCESS_LABEL = { open: 'No login', optional: 'Login optional', account: 'Account required' };
       function hostFor(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return url; } }
-      function faviconFor(url) { return 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(hostFor(url)) + '&sz=128'; }
+      // Google's favicon service has no icon for these hosts (measured November 2026). Asking only logs a 404, so the card shows the initial instead.
+      var NO_FAVICON = ['pipepipe.dev', 'pretendo.network', 'psx-place.com'];
+      function faviconFor(url) { var host = hostFor(url); return NO_FAVICON.indexOf(host) !== -1 ? '' : 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=128'; }
       function normalize(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
 
       var shelvesHost = document.getElementById('ym-shelves');
@@ -460,6 +470,9 @@
       var totalSites = SECTIONS.reduce(function (sum, s) { return sum + s.sites.length; }, 0);
       totalEl.textContent = totalSites;
       document.getElementById('ym-count-all').textContent = totalSites;
+      // The date comes from catalog-checked.js, which the link checker writes. Nothing here types a month.
+      var checked = /^(\d{4})-(\d{2})-(\d{2})$/.exec(window.PWL_CHECKED || '');
+      if (checked) document.getElementById('ym-checked').textContent = ' \u00b7 Every link checked ' + new Date(Date.UTC(+checked[1], +checked[2] - 1, +checked[3])).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
       function createCard(site) {
         var card = document.createElement('article');
@@ -471,7 +484,8 @@
         var logo = document.createElement('span');
         logo.className = 'pw-site-card__logo';
         var img = document.createElement('img');
-        img.src = faviconFor(site.u);
+        var iconUrl = faviconFor(site.u);
+        if (iconUrl) img.src = iconUrl; else img.hidden = true;
         img.alt = '';
         img.loading = 'lazy';
         img.width = 42;
@@ -518,7 +532,8 @@
         visit.href = site.u;
         visit.target = '_blank';
         visit.rel = 'noopener noreferrer';
-        visit.textContent = 'Visit ↗';
+        visit.setAttribute('aria-label', 'Visit ' + site.n);
+        visit.innerHTML = 'Visit <svg class="pw-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/></svg>';
         bottom.append(tag, visit);
 
         card.append(top, heading, brief, limitLine, bottom);
@@ -554,7 +569,7 @@
           var h2 = document.createElement('h2');
           h2.textContent = sec.title;
           var sub = document.createElement('p');
-          sub.textContent = matching.length + ' verified ' + (matching.length === 1 ? 'resource' : 'resources') + ' / ' + sec.subtitle;
+          sub.textContent = matching.length + (matching.length === 1 ? ' link' : ' links') + ' / ' + sec.subtitle;
           titleWrap.append(h2, sub);
           var badge = document.createElement('span');
           badge.className = 'ym-shelf__badge';

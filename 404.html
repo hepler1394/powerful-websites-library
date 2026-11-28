@@ -1,61 +1,50 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#dc2626">
+  <meta name="theme-color" content="#020202">
+  <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex">
-  <title>Page Not Found — Powerful Free Websites Library</title>
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjZGMyNjI2Ii8+PHBvbHlnb24gcG9pbnRzPSIzNSwyNSA3NSw1MCAzNSw3NSIgZmlsbD0id2hpdGUiLz48L3N2Zz4=">
+  <title>Page not found — Powerful Websites</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjZGMyNjI2Ii8+PHBvbHlnb24gcG9pbnRzPSIzNSwyNSA3NSw1MCAzNSw3NSIgZmlsbD0id2hpdGUiLz48L3N2Zz4=">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@600;700&family=Syne:wght@800&display=swap">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: #0a0a0a;
-      color: #e8e8f0;
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-      padding-left: max(2rem, env(safe-area-inset-left));
-      padding-right: max(2rem, env(safe-area-inset-right));
-    }
-    .code {
-      font-size: clamp(4rem, 20vw, 8rem);
-      font-weight: 900;
-      color: #dc2626;
-      line-height: 1;
-    }
-    h1 { font-size: clamp(1.2rem, 5vw, 1.8rem); margin: 1rem 0 0.5rem; }
-    p { color: #8a8a9a; margin-bottom: 2rem; }
-    a.btn {
-      display: inline-block;
-      background: #dc2626;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 0.9rem 1.8rem;
-      border-radius: 12px;
-      min-height: 44px;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-    a.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    /* Self-contained on purpose: this page is served for any missing path, at any depth. */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: #020202; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { min-height: 100svh; margin: 0; display: grid; align-content: center; padding: 48px max(clamp(16px, 5vw, 78px), env(safe-area-inset-right)) 48px max(clamp(16px, 5vw, 78px), env(safe-area-inset-left)); color: #f7f2eb; background: #020202; font: 400 16px/1.55 Inter, Arial, sans-serif; }
+    main { max-width: 900px; }
+    .kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; color: #ff2929; font: 600 12px/1.3 "JetBrains Mono", Consolas, monospace; letter-spacing: .11em; text-transform: uppercase; }
+    .kicker::before { width: 34px; height: 1px; content: ""; background: currentColor; }
+    h1 { margin: 0 0 20px; font: 800 clamp(32px, 9vw, 92px)/.88 Syne, Inter, Arial, sans-serif; letter-spacing: -.075em; text-transform: uppercase; }
+    h1 em { display: block; color: transparent; font-style: normal; -webkit-text-stroke: 1.1px #ef2831; }
+    p { max-width: 520px; margin: 0 0 28px; color: #bbb5b0; font-size: clamp(15px, 1.35vw, 18px); }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; }
+    nav a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px 0 0; color: #bbb4af; font: 700 11px/1 "JetBrains Mono", Consolas, monospace; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+    nav a:hover { color: #ff2929; }
+    nav a.primary { margin-right: 22px; padding: 0 18px; border: 1px solid rgba(255,255,255,.26); color: #f7f2eb; }
+    nav a.primary:hover { border-color: #ff2929; background: #9d080f; color: #fff; }
+    a:focus-visible { outline: 2px solid #ff2929; outline-offset: 3px; }
+    @media (max-width: 760px) { nav a { font-size: 12px; } }
   </style>
 </head>
 
 <body>
-  <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:0;z-index:3000;background:#dc2626;color:#fff;font-weight:700;padding:10px 18px;border-radius:0 0 8px 8px;text-decoration:none" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to main content</a>
-  <main id="main-content">
-    <div class="code">404</div>
-    <h1>This page doesn't exist</h1>
-    <p>The link may be broken, or the page may have moved.</p>
-    <a class="btn" href="/">Back to the Library</a>
+  <main>
+    <p class="kicker">Error 404</p>
+    <h1>No such page.<em>The directory is fine.</em></h1>
+    <p>The link may be broken, or the page may have moved. Everything else is where it was.</p>
+    <nav aria-label="Pages">
+      <a class="primary" href="/">Back to the directory</a>
+      <a href="/youtube.html">YouTube &amp; Mods</a>
+      <a href="/tools.html">Site tools</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/best-practices.html">Safety guide</a>
+    </nav>
   </main>
 </body>
 
