@@ -44,7 +44,18 @@
   function normalize(value) { return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
   function hostFor(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (error) { return url; } }
   function groupById(id) { return filingGroups.find(function (group) { return group.id === id; }); }
-  function faviconFor(url, size) { return 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(hostFor(url)) + '&sz=' + (size || 64); }
+  // Google's favicon service has no icon for these hosts (measured November 2026). Asking only
+  // logs a 404 in the console, so their cards show the site's initial instead.
+  var NO_FAVICON = [
+    'aider.chat', 'andisearch.com', 'ankergames.de', 'chat.together.ai', 'cheat.sh', 'classic.minecraft.net', 'codesandbox.io', 'cron.com',
+    'cryptobubbles.net', 'emulatorjs.org', 'everynoise.com', 'eyecannndy.com', 'fast.ai', 'flow.google.com', 'gchq.github.io', 'gimp.org',
+    'illuminate.google.com', 'jakearchibald.github.io', 'libgen.li', 'lingva.ml', 'lite.datasette.io', 'lite.koboldai.net', 'mail.proton.me',
+    'mathsolver.microsoft.com', 'meet.jit.si', 'mixboard.google.com', 'nand2tetris.org', 'online.stanford.edu', 'pipepipe.dev', 'plainoldrecipe.com',
+    'play.rust-lang.org', 'pretendo.network', 'privatebin.net', 'prowritingaid.com', 'psx-place.com', 'regexr.com', 'retroarch.com', 'rutracker.org',
+    'scribeocr.com', 'send.vis.ee', 'simpleoptout.com', 'speedcrunch.org', 'squibler.io', 'tails.net', 'ticktick.com', 'tjukanovt.github.io',
+    'viliusle.github.io', 'vpngate.net', 'vscode.dev', 'web.postman.co', 'zenpen.io'
+  ];
+  function faviconFor(url, size) { var host = hostFor(url); return NO_FAVICON.indexOf(host) !== -1 ? '' : 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=' + (size || 64); }
   function filingGroupFor(category) {
     var key = normalize((category.id || '') + ' ' + (category.name || ''));
     var id = 'more';
@@ -73,6 +84,8 @@
     var group = filingGroupFor(category);
     category.sites.forEach(function (site) {
       var name = normalize(site.n); var target = group;
+      // A batch of additions is dated once, on its category; every site in it inherits the date.
+      if (!site.added && category.added) site.added = category.added;
       if (name === 'squoosh') target = groupById('design-media');
       else if (name === 'kroki' || name === 'tableconvert') target = groupById('developer');
       else if (/^(dolphin emulator|pcsx2|rpcs3|ppsspp|duckstation|mgba|snes9x|desmume|retroarch|vimm s lair|emulatorjs|cemu|cemu wii u emulator|shadps4|shadps4 emulator|ryujinx|ryubing|azahar|emudeck|retro game corps|romhack plaza|consolemods wiki)$/.test(name)) target = groupById('console-modding');
@@ -136,13 +149,47 @@
     category.sites.forEach(function (raw) {
       var url = cleanUrl(raw.u); var key = urlKey(url);
       if (!url || siteByUrl.has(key)) return;
-      var site = { name: raw.n || hostFor(url), url: url, description: raw.d || '', limit: raw.l || '', source: raw.s || '', access: raw.a || '', categoryId: category.id, categoryName: category.name };
+      var site = { name: raw.n || hostFor(url), url: url, description: raw.d || '', limit: raw.l || '', source: raw.s || '', access: raw.a || '', added: raw.added || '', categoryId: category.id, categoryName: category.name };
       site.search = normalize([site.name, site.description, site.limit, site.categoryName, site.source, raw.k || '', ACCESS_TERMS[site.access] || ''].join(' '));
       siteByUrl.set(key, site); allSites.push(site);
     });
   });
 
   allSites.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
+
+  // Every count and date the page shows is worked out here from the data. A batch of
+  // additions carries `added` (YYYY-MM-DD) in its data file, and catalog-audit.js records
+  // the day every link was last fetched. Nothing below types a number or a month by hand.
+  var audit = window.PWL_AUDIT || {};
+  var newestBatch = allSites.reduce(function (max, site) { return site.added > max ? site.added : max; }, '');
+  var catalogStats = {
+    total: allSites.length,
+    open: allSites.filter(needsNoLogin).length,
+    checked: audit.checked || '',
+    removed: audit.removed || 0,
+    updated: [newestBatch, audit.checked || ''].sort().pop(),
+    latestDate: newestBatch,
+    latest: allSites.filter(function (site) { return newestBatch && site.added === newestBatch; })
+  };
+  function formatDate(iso) {
+    var parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!parts) return '';
+    return new Date(Date.UTC(+parts[1], +parts[2] - 1, +parts[3])).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+  }
+  // CATALOG-END: tools/catalog.mjs runs everything above this line in Node. Keep DOM code below it.
+
+  // Icons are drawn, not typed. Arrow and symbol characters fall back to whatever font the
+  // phone has, and iOS swaps several of them for colour emoji.
+  var ICONS = {
+    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
+    out: '<path d="M7 17L17 7"/><path d="M8.5 7H17v8.5"/>',
+    down: '<path d="M12 5v14"/><path d="M6 13l6 6 6-6"/>',
+    up: '<path d="M12 19V5"/><path d="M6 11l6-6 6 6"/>',
+    close: '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',
+    plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+  };
+  function icon(name) { return '<svg class="pw-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false">' + ICONS[name] + '</svg>'; }
+  function label(text, name) { return text + ' ' + icon(name); }
 
   function findSite(name) { var key = normalize(name); return allSites.find(function (site) { return normalize(site.name) === key; }); }
   // Hero rotation: open a tab and the job is done, no account involved.
@@ -167,20 +214,20 @@
     '<div class="pw-stage" id="pw-main"><div class="pw-stage__content">',
       '<p class="pw-kicker">The living index of the useful web</p>',
       '<h1 class="pw-title"><span>Don\'t browse.</span><span data-text="Bend the web.">Bend the web.</span></h1>',
-      '<p class="pw-deck">More than 1,300 useful websites, each with a plain description and its real limits. Type the job you need done, or pick a category.</p>',
-      '<form class="pw-search" id="pw-search" role="search"><div class="pw-search__frame"><span class="pw-search__glyph" aria-hidden="true">⌕</span><input id="pw-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="What do you need to do?" aria-label="Search more than one thousand useful websites"><button class="pw-search__submit" type="submit">Find it</button></div><div class="pw-search__under"><span>Press / anywhere to focus</span><span class="pw-search__live" id="pw-search-live" aria-live="polite">Type to search</span></div>',
-      '<div class="pw-trails" aria-label="Fast searches"><a class="pw-trail--open" href="youtube.html" style="display:inline-flex;align-items:center;padding:7px 10px;border:1px solid var(--pw-acid);color:var(--pw-acid);background:rgba(5,6,5,.42);font:600 10px/1 var(--pw-mono);text-decoration:none;text-transform:uppercase">YouTube &amp; Mods Hub ↗</a><button type="button" data-query="wii">Wii &amp; Wii U mods</button><button type="button" data-query="ps4">PS4 hacked</button><button type="button" data-query="switch">Switch 1 &amp; 2</button><button type="button" id="pw-trail-open">No login needed</button></div></form>',
+      '<p class="pw-deck"><span id="pw-deck-count"></span> useful websites, each with a plain description and its real limits. Type the job you need done, or pick a category.</p>',
+      '<form class="pw-search" id="pw-search" role="search"><div class="pw-search__frame"><span class="pw-search__glyph" aria-hidden="true">' + icon('search') + '</span><input id="pw-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="What do you need to do?" aria-label="Search the directory"><button class="pw-search__submit" type="submit">Find it</button></div><div class="pw-search__under"><span>Press / anywhere to focus</span><span class="pw-search__live" id="pw-search-live" aria-live="polite">Type to search</span></div>',
+      '<div class="pw-trails" aria-label="Fast searches"><a class="pw-trail--hub" href="youtube.html">YouTube &amp; Mods hub</a><button type="button" data-query="wii">Wii &amp; Wii U mods</button><button type="button" data-query="ps4">PS4 hacked</button><button type="button" data-query="switch">Switch 1 &amp; 2</button><button type="button" id="pw-trail-open">No login needed</button><button type="button" id="pw-trail-new" hidden></button></div></form>',
     '</div></div>',
     '<aside class="pw-feature" id="pw-feature"><div class="pw-feature__label"><span>No login, just open it</span><span class="pw-feature__index" id="pw-feature-index">01 / 06</span></div><a class="pw-feature__name" id="pw-feature-name" target="_blank" rel="noopener noreferrer"></a><p class="pw-feature__meta" id="pw-feature-meta"></p></aside>',
     '<footer class="pw-dock"><span class="pw-dock__label">Categories</span><div class="pw-category-rail" id="pw-category-rail" aria-label="Website categories"></div><button class="pw-dock__action" id="pw-random" type="button">Random site</button></footer>',
     '</section>',
     '<main class="pw-discovery" id="pw-discover">',
-      '<section class="pw-directory pw-directory--primary pw-reveal" id="pw-directory" aria-labelledby="pw-directory-title"><header class="pw-directory__head"><div><p class="pw-section-code">THE COMPLETE DIRECTORY</p><h2 id="pw-directory-title">Find a site.<br><em>Open a card.</em></h2></div><p>Choose a category above or below. Flip <strong>No login</strong> to hide every site that makes you sign up first.</p></header><div class="pw-jump" id="pw-jump-bar"><button class="pw-access-switch" type="button" role="switch" aria-checked="false" data-access-switch><span class="pw-access-switch__track" aria-hidden="true"></span><span>No login only</span></button><nav class="pw-jump__links" id="pw-jump" aria-label="Jump to a website category"></nav></div><div class="pw-directory__groups" id="pw-directory-groups"></div></section>',
-      '<footer class="pw-footer"><a class="pw-brand" href="#pw-top"><span class="pw-brand__pulse"></span><span class="pw-brand__name">Powerful Websites</span></a><p>Useful websites, filed by hand. No paid placement. Saved links stay in this browser. Catalog checked October 2026.</p><div><a href="youtube.html">YouTube &amp; Mods</a><a href="tools.html">Site tools</a><a href="faq.html">FAQ</a><a href="best-practices.html">Safety guide</a><a href="https://github.com/hepler1394/powerful-websites-library" rel="noopener noreferrer">GitHub</a><a href="#pw-top">Top ↑</a></div></footer>',
+      '<section class="pw-directory pw-directory--primary pw-reveal" id="pw-directory" aria-labelledby="pw-directory-title"><header class="pw-directory__head"><div><p class="pw-section-code">THE COMPLETE DIRECTORY</p><h2 id="pw-directory-title">Find a site.<br><em>Open a card.</em></h2></div><div class="pw-directory__note"><p>Choose a category above or below. Flip <strong>No login</strong> to hide every site that makes you sign up first.</p><p class="pw-update" id="pw-update" hidden></p></div></header><div class="pw-jump" id="pw-jump-bar"><button class="pw-access-switch" type="button" role="switch" aria-checked="false" data-access-switch><span class="pw-access-switch__track" aria-hidden="true"></span><span>No login only</span></button><nav class="pw-jump__links" id="pw-jump" aria-label="Jump to a website category"></nav></div><div class="pw-directory__groups" id="pw-directory-groups"></div></section>',
+      '<footer class="pw-footer"><a class="pw-brand" href="#pw-top"><span class="pw-brand__pulse"></span><span class="pw-brand__name">Powerful Websites</span></a><p>Useful websites, filed by hand. No paid placement. Saved links stay in this browser. <span id="pw-footer-dates"></span></p><div><a href="youtube.html">YouTube &amp; Mods</a><a href="tools.html">Site tools</a><a href="faq.html">FAQ</a><a href="best-practices.html">Safety guide</a><a href="https://github.com/hepler1394/powerful-websites-library" rel="noopener noreferrer">GitHub</a><a href="#pw-top">' + label('Top', 'up') + '</a></div></footer>',
     '</main>',
     '<button class="pw-to-top" id="pw-to-top" type="button" aria-label="Scroll back to the top"><span>TOP</span></button>',
     '<button class="pw-backdrop" id="pw-backdrop" type="button" aria-label="Close results"></button>',
-    '<aside class="pw-panel" id="pw-panel" aria-hidden="true" aria-labelledby="pw-panel-title"><header class="pw-panel__head"><div><p class="pw-panel__eyebrow" id="pw-panel-label">Results</p><h2 id="pw-panel-title">Results</h2><p class="pw-panel__meta" id="pw-panel-meta"></p><button class="pw-access-switch pw-access-switch--panel" type="button" role="switch" aria-checked="false" data-access-switch><span class="pw-access-switch__track" aria-hidden="true"></span><span>No login only</span></button></div><button class="pw-close" id="pw-close" type="button" aria-label="Close results">×</button></header><div class="pw-panel__body"><div class="pw-category-grid" id="pw-category-grid" hidden></div><div class="pw-result-list" id="pw-result-list"></div><div class="pw-empty" id="pw-empty" hidden><strong>No matches.</strong>Try a shorter word, or pick a category below.</div></div><footer class="pw-panel__foot"><button class="pw-more" id="pw-more" type="button" hidden>Show more</button></footer></aside>',
+    '<aside class="pw-panel" id="pw-panel" aria-hidden="true" aria-labelledby="pw-panel-title"><header class="pw-panel__head"><div><p class="pw-panel__eyebrow" id="pw-panel-label">Results</p><h2 id="pw-panel-title">Results</h2><p class="pw-panel__meta" id="pw-panel-meta"></p><button class="pw-access-switch pw-access-switch--panel" type="button" role="switch" aria-checked="false" data-access-switch><span class="pw-access-switch__track" aria-hidden="true"></span><span>No login only</span></button></div><button class="pw-close" id="pw-close" type="button" aria-label="Close results">' + icon('close') + '</button></header><div class="pw-panel__body"><div class="pw-category-grid" id="pw-category-grid" hidden></div><div class="pw-result-list" id="pw-result-list"></div><div class="pw-empty" id="pw-empty" hidden><strong>No matches.</strong>Try a shorter word, or pick a category below.</div></div><footer class="pw-panel__foot"><button class="pw-more" id="pw-more" type="button" hidden>Show more</button></footer></aside>',
     '<div class="pw-toast" id="pw-toast" role="status" aria-live="polite" hidden></div>'
   ].join('');
   document.body.appendChild(root);
@@ -215,7 +262,7 @@
     var favorites = getFavorites(); var index = favorites.indexOf(site.url);
     if (index >= 0) { favorites.splice(index, 1); toast('Removed from this browser'); } else { favorites.push(site.url); toast('Saved in this browser'); }
     localStorage.setItem('pwl_favorites', JSON.stringify(favorites)); updateSavedCount();
-    document.querySelectorAll('.pw-save[data-url]').forEach(function (button) { if (button.dataset.url === site.url) { button.setAttribute('aria-pressed', String(index < 0)); button.textContent = index < 0 ? '✓' : '+'; } });
+    document.querySelectorAll('.pw-save[data-url]').forEach(function (button) { if (button.dataset.url === site.url) { button.setAttribute('aria-pressed', String(index < 0)); button.innerHTML = icon(index < 0 ? 'check' : 'plus'); } });
     if (currentMode === 'saved') showSaved();
   }
 
@@ -233,7 +280,7 @@
 
   function createResult(site, index) {
     var article = document.createElement('article'); article.className = 'pw-result'; article.style.animationDelay = Math.min(index * 38, 300) + 'ms';
-    var num = document.createElement('span'); num.className = 'pw-result__num'; var resultLogo = document.createElement('img'); resultLogo.src = faviconFor(site.url, 64); resultLogo.alt = ''; resultLogo.loading = 'lazy'; resultLogo.width = 32; resultLogo.height = 32; var resultIndex = document.createElement('small'); resultIndex.textContent = String(index + 1).padStart(2, '0'); num.append(resultLogo, resultIndex);
+    var num = document.createElement('span'); num.className = 'pw-result__num'; var resultLogo = document.createElement('img'); var resultIcon = faviconFor(site.url, 128); if (resultIcon) resultLogo.src = resultIcon; else resultLogo.hidden = true; resultLogo.alt = ''; resultLogo.loading = 'lazy'; resultLogo.width = 32; resultLogo.height = 32; var resultIndex = document.createElement('small'); resultIndex.textContent = String(index + 1).padStart(2, '0'); num.append(resultLogo, resultIndex);
     var main = document.createElement('div'); main.className = 'pw-result__main'; var heading = document.createElement('h3'); var link = document.createElement('a');
     link.href = site.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = site.name; heading.appendChild(link);
     var desc = document.createElement('p'); desc.className = 'pw-result__desc'; desc.textContent = site.description;
@@ -241,7 +288,7 @@
     filing.insertBefore(accessTag(site), cat);
     if (site.limit && !/^none\b/i.test(site.limit)) { var limit = document.createElement('span'); limit.className = 'pw-result__limit'; limit.textContent = 'Limit: ' + site.limit; filing.appendChild(limit); }
     main.append(heading, desc, filing);
-    var save = document.createElement('button'); save.className = 'pw-save'; save.type = 'button'; save.dataset.url = site.url; save.textContent = isFavorite(site.url) ? '✓' : '+'; save.setAttribute('aria-label', 'Save ' + site.name); save.setAttribute('aria-pressed', String(isFavorite(site.url))); save.addEventListener('click', function () { toggleFavorite(site); });
+    var save = document.createElement('button'); save.className = 'pw-save'; save.type = 'button'; save.dataset.url = site.url; save.innerHTML = icon(isFavorite(site.url) ? 'check' : 'plus'); save.setAttribute('aria-label', 'Save ' + site.name); save.setAttribute('aria-pressed', String(isFavorite(site.url))); save.addEventListener('click', function () { toggleFavorite(site); });
     article.append(num, main, save); return article;
   }
   function drawResults() {
@@ -273,6 +320,7 @@
     if (!options || !options.skipHistory) history.replaceState(null, '', '#pw-shelf-' + category.id);
   }
   function showSaved() { var sites = getFavorites().map(function (url) { return siteByUrl.get(urlKey(url)); }).filter(Boolean); showResults(sites, 'Saved sites', 'Kept in this browser only', 'saved'); visual.searchRatio = .45; history.replaceState(null, '', '?view=saved'); }
+  function showLatest() { showResults(catalogStats.latest, 'New sites', 'Added ' + formatDate(catalogStats.latestDate), 'latest'); visual.searchRatio = .3; history.replaceState(null, '', '?view=new'); }
   function showBrowse() { closePanel({ keepUrl: true }); var directory = document.getElementById('pw-directory'); if (directory) directory.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); history.replaceState(null, '', '#pw-directory'); }
 
   var categoryFragment = document.createDocumentFragment(); var gridFragment = document.createDocumentFragment();
@@ -280,19 +328,30 @@
     var rail = document.createElement('button'); rail.className = 'pw-category'; rail.type = 'button'; rail.innerHTML = category.name + '<span>' + category.sites.length + '</span>'; rail.addEventListener('click', function () { showCategory(category, rail); }); categoryFragment.appendChild(rail);
   });
   document.getElementById('pw-category-rail').appendChild(categoryFragment); categoryGrid.appendChild(gridFragment);
-  document.getElementById('pw-total').textContent = allSites.length.toLocaleString(); document.getElementById('pw-open-count').textContent = allSites.filter(needsNoLogin).length.toLocaleString(); updateSavedCount();
+  document.getElementById('pw-total').textContent = catalogStats.total.toLocaleString('en-US'); document.getElementById('pw-open-count').textContent = catalogStats.open.toLocaleString('en-US'); document.getElementById('pw-deck-count').textContent = catalogStats.total.toLocaleString('en-US'); updateSavedCount();
+  (function writeDates() {
+    var updated = formatDate(catalogStats.updated); var checked = formatDate(catalogStats.checked); var added = catalogStats.latest.length;
+    var footer = document.getElementById('pw-footer-dates');
+    footer.textContent = !updated ? '' : updated === checked ? 'Updated and every link checked ' + updated + '.' : 'Updated ' + updated + '.' + (checked ? ' Every link checked ' + checked + '.' : '');
+    var note = document.getElementById('pw-update'); var chip = document.getElementById('pw-trail-new');
+    if (!updated) return;
+    note.hidden = false; note.textContent = 'Updated ' + updated;
+    if (!added) return;
+    var open = document.createElement('button'); open.type = 'button'; open.id = 'pw-latest'; open.innerHTML = label(added + (added === 1 ? ' site added' : ' sites added'), 'out'); open.addEventListener('click', showLatest); note.append(' ', open);
+    chip.hidden = false; chip.textContent = added + (added === 1 ? ' new site' : ' new sites'); chip.addEventListener('click', showLatest);
+  })();
 
   function createSiteCard(site, index, variant) {
     var card = document.createElement('article'); card.className = 'pw-site-card' + (variant ? ' pw-site-card--' + variant : ''); card.style.setProperty('--pw-delay', Math.min(index * 45, 360) + 'ms');
     var top = document.createElement('div'); top.className = 'pw-site-card__top';
     var identity = document.createElement('div'); identity.className = 'pw-site-card__identity';
-    var logo = document.createElement('span'); logo.className = 'pw-site-card__logo'; var img = document.createElement('img'); img.src = faviconFor(site.url, 128); img.alt = ''; img.loading = 'lazy'; img.width = 42; img.height = 42; var fallback = document.createElement('b'); fallback.textContent = site.name.slice(0, 1).toUpperCase(); img.addEventListener('error', function () { img.hidden = true; }); logo.append(img, fallback);
+    var logo = document.createElement('span'); logo.className = 'pw-site-card__logo'; var img = document.createElement('img'); var cardIcon = faviconFor(site.url, 128); if (cardIcon) img.src = cardIcon; else img.hidden = true; img.alt = ''; img.loading = 'lazy'; img.width = 42; img.height = 42; var fallback = document.createElement('b'); fallback.textContent = site.name.slice(0, 1).toUpperCase(); img.addEventListener('error', function () { img.hidden = true; }); logo.append(img, fallback);
     var filing = document.createElement('div'); filing.className = 'pw-site-card__filing'; var host = document.createElement('small'); host.textContent = hostFor(site.url); filing.append(host); identity.append(logo, filing);
-    var save = document.createElement('button'); save.className = 'pw-save pw-site-card__save'; save.type = 'button'; save.dataset.url = site.url; save.textContent = isFavorite(site.url) ? '✓' : '+'; save.setAttribute('aria-label', 'Save ' + site.name); save.setAttribute('aria-pressed', String(isFavorite(site.url))); save.addEventListener('click', function () { toggleFavorite(site); }); top.append(identity, save);
+    var save = document.createElement('button'); save.className = 'pw-save pw-site-card__save'; save.type = 'button'; save.dataset.url = site.url; save.innerHTML = icon(isFavorite(site.url) ? 'check' : 'plus'); save.setAttribute('aria-label', 'Save ' + site.name); save.setAttribute('aria-pressed', String(isFavorite(site.url))); save.addEventListener('click', function () { toggleFavorite(site); }); top.append(identity, save);
     var heading = document.createElement('h3'); var link = document.createElement('a'); link.href = site.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = site.name; heading.appendChild(link);
     var description = document.createElement('p'); description.className = 'pw-site-card__brief'; description.textContent = site.description || 'A useful corner of the web, filed for later.';
     var limitLine = document.createElement('p'); limitLine.className = 'pw-site-card__limit'; limitLine.textContent = !site.limit || /^none\b/i.test(site.limit) ? 'No limits noted' : /^free\b/i.test(site.limit) ? site.limit : 'Limit: ' + site.limit; if (!site.limit || /^none\b/i.test(site.limit)) limitLine.classList.add('is-clear');
-    var bottom = document.createElement('div'); bottom.className = 'pw-site-card__bottom'; var category = accessTag(site); var visit = document.createElement('a'); visit.href = site.url; visit.target = '_blank'; visit.rel = 'noopener noreferrer'; visit.setAttribute('aria-label', 'Visit ' + site.name); visit.textContent = 'Visit ↗'; bottom.append(category, visit);
+    var bottom = document.createElement('div'); bottom.className = 'pw-site-card__bottom'; var category = accessTag(site); var visit = document.createElement('a'); visit.href = site.url; visit.target = '_blank'; visit.rel = 'noopener noreferrer'; visit.setAttribute('aria-label', 'Visit ' + site.name); visit.innerHTML = label('Visit', 'out'); bottom.append(category, visit);
     card.append(top, heading, description, limitLine, bottom);
     card.addEventListener('pointermove', function (event) { var rect = card.getBoundingClientRect(); card.style.setProperty('--pw-x', (event.clientX - rect.left) + 'px'); card.style.setProperty('--pw-y', (event.clientY - rect.top) + 'px'); });
     card.addEventListener('pointerleave', function () { card.style.removeProperty('--pw-x'); card.style.removeProperty('--pw-y'); });
@@ -306,7 +365,7 @@
       var seen = new Set(); var allInShelf = category.sites.map(function (raw) { return siteByUrl.get(urlKey(raw.u)); }).filter(function (site) { if (!site || seen.has(site.url)) return false; seen.add(site.url); return true; }); var sites = allInShelf; var expanded = false;
       var openCount = allInShelf.filter(needsNoLogin).length;
       var shelf = document.createElement('section'); shelf.className = 'pw-category-shelf pw-category-shelf--' + category.id; shelf.id = 'pw-shelf-' + category.id;
-      var head = document.createElement('header'); var code = document.createElement('span'); code.className = 'pw-category-shelf__code'; code.textContent = String(categoryIndex + 1).padStart(2, '0'); var titleWrap = document.createElement('div'); var title = document.createElement('h3'); title.textContent = category.name; var countText = document.createElement('p'); titleWrap.append(title, countText); var open = document.createElement('button'); open.type = 'button'; open.textContent = 'Show every card ↓'; open.addEventListener('click', function () { if (!expanded) { expanded = true; drawShelf(); } shelf.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }); head.append(code, titleWrap, open);
+      var head = document.createElement('header'); var code = document.createElement('span'); code.className = 'pw-category-shelf__code'; code.textContent = String(categoryIndex + 1).padStart(2, '0'); var titleWrap = document.createElement('div'); var title = document.createElement('h3'); title.textContent = category.name; var countText = document.createElement('p'); titleWrap.append(title, countText); var open = document.createElement('button'); open.type = 'button'; open.innerHTML = label('Show every card', 'down'); open.addEventListener('click', function () { if (!expanded) { expanded = true; drawShelf(); } shelf.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }); head.append(code, titleWrap, open);
       var cards = document.createElement('div'); cards.className = 'pw-category-shelf__grid';
       var toggle = document.createElement('button'); toggle.className = 'pw-category-shelf__more'; toggle.type = 'button'; toggle.addEventListener('click', function () { expanded = !expanded; drawShelf(); if (!expanded) shelf.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
       function drawShelf() {
@@ -315,7 +374,7 @@
         countText.textContent = noLogin ? sites.length + ' of ' + allInShelf.length + ' work with no login' : allInShelf.length + ' websites / ' + openCount + ' with no login';
         var fragment = document.createDocumentFragment(); (expanded ? sites : sites.slice(0, 6)).forEach(function (site, index) { fragment.appendChild(createSiteCard(site, index)); }); cards.replaceChildren(fragment);
         var fits = sites.length <= 6; open.hidden = fits; toggle.hidden = fits;
-        open.textContent = expanded ? 'Every card shown' : 'Show every card ↓'; open.disabled = expanded; toggle.textContent = expanded ? 'Show fewer cards ↑' : 'Show all ' + sites.length + ' websites ↓'; toggle.setAttribute('aria-expanded', String(expanded));
+        open.innerHTML = expanded ? 'Every card shown' : label('Show every card', 'down'); open.disabled = expanded; toggle.innerHTML = expanded ? label('Show fewer cards', 'up') : label('Show all ' + sites.length + ' websites', 'down'); toggle.setAttribute('aria-expanded', String(expanded));
       }
       shelfRedraws.push(drawShelf);
       shelf.append(head, cards, toggle); groups.appendChild(shelf); drawShelf();
@@ -324,7 +383,7 @@
   var shelfRedraws = [];
   renderDiscovery();
 
-  function showFeature(index) { if (!editorial.length) return; featureIndex = (index + editorial.length) % editorial.length; var site = editorial[featureIndex]; var box = document.getElementById('pw-feature'); box.classList.remove('is-switching'); void box.offsetWidth; box.classList.add('is-switching'); var link = document.getElementById('pw-feature-name'); link.textContent = site.name + ' ↗'; link.href = site.url; document.getElementById('pw-feature-meta').textContent = site.categoryName + ' / ' + hostFor(site.url); document.getElementById('pw-feature-index').textContent = String(featureIndex + 1).padStart(2, '0') + ' / ' + String(editorial.length).padStart(2, '0'); }
+  function showFeature(index) { if (!editorial.length) return; featureIndex = (index + editorial.length) % editorial.length; var site = editorial[featureIndex]; var box = document.getElementById('pw-feature'); box.classList.remove('is-switching'); void box.offsetWidth; box.classList.add('is-switching'); var link = document.getElementById('pw-feature-name'); link.textContent = site.name; link.insertAdjacentHTML('beforeend', ' ' + icon('out')); link.href = site.url; document.getElementById('pw-feature-meta').textContent = site.categoryName + ' / ' + hostFor(site.url); document.getElementById('pw-feature-index').textContent = String(featureIndex + 1).padStart(2, '0') + ' / ' + String(editorial.length).padStart(2, '0'); }
   showFeature(0); var featureTimer = setInterval(function () { if (!visual.paused && !panel.classList.contains('is-open')) showFeature(featureIndex + 1); }, 4600);
 
   document.getElementById('pw-search').addEventListener('submit', function (event) { event.preventDefault(); runSearch(searchInput.value); });
@@ -414,6 +473,7 @@
   var params = new URLSearchParams(location.search); var query = params.get('q'); var categoryId = params.get('category');
   if (query) { searchInput.value = query; runSearch(query, { skipHistory: true }); }
   else if (params.get('view') === 'saved') showSaved();
+  else if (params.get('view') === 'new' && catalogStats.latest.length) showLatest();
   else if (params.get('view') === 'fields') showBrowse();
   else if (/^#pw-(directory|shelf-)/.test(location.hash) && document.querySelector(location.hash)) requestAnimationFrame(function () { document.querySelector(location.hash).scrollIntoView({ block: 'start' }); });
   else if (categoryId) { var initial = categories.find(function (category) { return category.id === categoryId; }); if (initial) showCategory(initial, document.querySelector('.pw-category:nth-child(' + (categories.indexOf(initial) + 1) + ')'), { skipHistory: true }); }

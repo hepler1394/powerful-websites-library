@@ -582,3 +582,38 @@ body.desk-body { overflow-x: hidden; overflow-y: auto; background: #020202; }
   .pw-footer p { max-width: none; margin: 0; text-align: left; }
   .pw-footer > div { justify-content: flex-start; }
 }
+
+/* ── November 2026: drawn icons, descriptions shown in full, the update line ── */
+.pw-icon { display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: -.14em; }
+.pw-search__glyph { display: grid; place-items: center; font-size: 24px; line-height: 1; }
+.pw-close { display: grid; place-items: center; padding: 0; font-size: 22px; }
+.pw-save { display: grid; place-items: center; padding: 0; font-size: 16px; }
+.pw-site-card__bottom a, .pw-category-shelf header button, .pw-category-shelf__more, .pw-footer > div a { display: inline-flex; align-items: center; justify-content: center; gap: .5em; }
+.pw-category-shelf__more { display: flex; }
+
+/* The filled copy of the headline has to be as wide as the words, which run past their box on wide screens. */
+@media (min-width: 421px) { .pw-title span:last-child::after { right: auto; width: max-content; min-width: 100%; } }
+
+/* A description is the reason the card exists: never cut it short. */
+.pw-site-card__brief { display: block; overflow: visible; -webkit-line-clamp: unset; }
+
+.pw-trails .pw-trail--hub { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 7px 10px; border: 1px solid var(--pw-acid); color: var(--pw-acid); background: rgba(5,6,5,.42); font: 600 10px/1 var(--pw-mono); text-decoration: none; text-transform: uppercase; }
+.pw-trails .pw-trail--hub:hover { color: var(--pw-bg); background: var(--pw-acid); }
+.pw-trails button[hidden] { display: none; }
+
+.pw-directory__note { min-width: 0; }
+.pw-directory__note > p:first-child { max-width: 390px; margin: 0 0 5px; color: #aaa39e; font-size: 16px; line-height: 1.55; }
+.pw-update { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 20px 0 0; color: #aaa39e; font: 600 11px/1.3 var(--pw-mono); letter-spacing: .06em; text-transform: uppercase; }
+.pw-update[hidden] { display: none; }
+.pw-update button { display: inline-flex; align-items: center; gap: .5em; min-height: 40px; padding: 0 12px; border: 1px solid rgba(255,255,255,.22); color: #fff; background: transparent; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.pw-update button:hover { border-color: #ff2929; background: #9d080f; }
+
+@media (max-width: 760px) {
+  .pw-trails .pw-trail--hub { min-height: 44px; padding: 10px 14px; font-size: 12px; }
+  .pw-directory__note > p:first-child { font-size: 15px; }
+  .pw-update { font-size: 12px; }
+  .pw-update button { min-height: 44px; }
+  .pw-site-card__limit, .pw-site-card__filing small { font-size: 12px; }
+}
+.pw-site-card__top { margin-bottom: 18px; }
+.pw-result__num img[hidden] { display: none; }

@@ -1,9 +1,10 @@
-const CACHE_NAME = 'webslib-v12';
+const CACHE_NAME = 'webslib-v13';
 const STATIC_ASSETS = [
   '/',
   '/youtube.html',
   '/manifest.json',
-  '/reference-desk.css?v=10',
+  '/reference-desk.css?v=11',
+  '/pages.css?v=3',
   '/data-extra.js',
   '/data-extra-2.js?v=2',
   '/data-extra-3.js',
@@ -17,13 +18,15 @@ const STATIC_ASSETS = [
   '/data-extra-11.js?v=1',
   '/data-extra-12.js?v=1',
   '/data-extra-13.js?v=1',
-  '/data-extra-14.js?v=1',
-  '/data-extra-15.js?v=1',
-  '/data-extra-16.js?v=1',
+  '/data-extra-14.js?v=2',
+  '/data-extra-15.js?v=2',
+  '/data-extra-16.js?v=2',
+  '/data-extra-17.js?v=1',
   '/merge-categories.js?v=10',
   '/access-map.js?v=1',
-  '/catalog-audit.js?v=3',
-  '/reference-desk.js?v=12',
+  '/catalog-checked.js',
+  '/catalog-audit.js?v=4',
+  '/reference-desk.js?v=13',
   '/assets/observatory-poster.jpg',
   '/icon-192.png',
   '/icon-512.png'
