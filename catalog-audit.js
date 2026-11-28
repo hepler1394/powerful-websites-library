@@ -1,8 +1,10 @@
-// catalog-audit.js — September 27, 2026 catalog audit.
+// catalog-audit.js — the record of every link check (September, October and November 2026).
 // Runs after merge-categories.js and access-map.js, before reference-desk.js.
-// Every URL in the catalog was fetched on this date. This file removes sites
-// that are gone, hijacked, or discontinued; moves sites that changed address;
-// and records whether each site needs a login (site.a).
+// Each pass fetches every URL in the catalog (tools/check-links.mjs) and loads the
+// doubtful ones in a browser. This file removes sites that are gone, hijacked, or
+// discontinued; moves sites that changed address; and records whether each site
+// needs a login (site.a). Lists may name a site by its original address or by the
+// address an earlier pass moved it to: moves are followed to the end.
 (function () {
   'use strict';
   if (typeof DATA === 'undefined') return;
@@ -234,32 +236,138 @@
     'https://typst.app': "A modern alternative to LaTeX with cleaner syntax that compiles in the browser.",
     'https://linear.app': "Fast, keyboard-first issue tracker for software teams, with roadmaps built in."
   };
+
+  // ---- November 27, 2026 re-check. Every URL fetched again with tools/check-links.mjs; anything
+  // that did not answer cleanly was loaded in a browser before it was touched. The date the page
+  // shows as "every link checked" lives in catalog-checked.js, which that tool writes.
+  var CHECKED = window.PWL_CHECKED || '';
+  var REMOVE_NOV = [
+    // Domain parked, for sale, expired or seized
+    'https://thispersondoesnotexist.com', 'https://gamebounty.world', 'https://www.letmewatchthis.ac', 'https://1shows.nl',
+    'https://annas-archive.li', 'https://firstrow.eu', 'https://sportsbay.org', 'https://sportstream.io',
+    'https://www.streameast.live', 'https://screely.com',
+    // Now redirects to ad networks, adult sites or an unrelated site
+    'https://bflix.gg', 'https://www.fmoviesz.to', 'https://futemax.app', 'https://moviemaze.cc', 'https://myemulator.online',
+    'https://secretmenus.com',
+    // Certificate invalid, or the server no longer answers
+    'https://bilasport.net', 'https://www.primewire.tf', 'https://worldcupfootball.me', 'https://onionplay.co',
+    'https://explorer.globe.engineer',
+    // Shut down or withdrawn by the owner
+    'https://opal.google',                       // turned down by Google on November 17, 2026
+    'https://learnyourway.withgoogle.com',       // replaced by an "under construction" page
+    'https://arc.net', 'https://arc.net/search', // Arc closes on December 22, 2026; new accounts are already off
+    'https://mobile.softpedia.com/android',      // 410 Gone
+    'https://watch.spencerdevs.xyz',             // now a "coming soon" page for an app
+    'https://gitpod.io',                         // Gitpod Classic was retired on October 15; the successor is sold to enterprises
+    // The address never existed or the repository was deleted
+    'https://github.com/ModdedWarfare/PPPwn_GUI',
+    // Second entries for a product that is already listed under its current name
+    'https://grok.x.ai', 'https://hailuoai.com'
+  ];
+  var UPDATE_NOV = {
+    // Moved
+    'https://cs50.harvard.edu': { u: 'https://cs50.harvard.edu/x/' },
+    'https://markmap.js.org/repl': { u: 'https://markmap.js.org/editor' },
+    'https://stitch.withgoogle.com': { u: 'https://stitch.google.com' },
+    'https://stellarium-web.org': { u: 'https://stellarium.com/sky/' },
+    'https://www.wiilink24.com': { u: 'https://wiilink.ca' },
+    'https://openinsider.com': { u: 'http://openinsider.com', l: 'No HTTPS: the site only answers on plain http' },
+    'https://hipdf.com': { u: 'https://www.hipdf.com' },
+    'https://send.cm': { u: 'https://send.now', n: 'Send.now (formerly Send.cm)' },
+    'https://www.promeai.com': { u: 'https://www.promeai.pro' },
+    'https://neilpatel.com/ubersuggest': { u: 'https://ubersuggest.com' },
+    'https://github.com/comfyanonymous/ComfyUI': { u: 'https://github.com/Comfy-Org/ComfyUI' },
+    'https://github.com/code4charity/YouTube-Extension': { u: 'https://github.com/code-charity/youtube' },
+    'https://github.com/GreemDev/Ryubing': { u: 'https://ryujinx.app', d: 'Community-maintained continuation of the Ryujinx Nintendo Switch emulator for Windows, macOS and Linux. The project left GitHub and now hosts its own code and downloads.' },
+    'https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k': { u: 'https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/' },
+    'https://cheat.sh': { l: 'The web page is sometimes down; curl cheat.sh/tar is the reliable route' },
+    'https://rivestream.xyz': { n: 'Rivestream' },   // was listed as "Rive", the same name as the animation tool
+    'https://www.privateinternetaccess.com': { d: 'Paid VPN: unlimited devices on one plan, servers in more than 100 countries, and a no-logs policy the company has had audited.', l: 'Paid; the price depends on the plan length. 30-day money-back guarantee.' },
+    'https://protonvpn.com/free-vpn': { d: 'VPN with a free plan that has no data cap, no ads and a no-logs policy.', l: 'Free plan: one device; paid plans add countries and devices' },
+    'https://ublockorigin.com': { u: 'https://github.com/gorhill/uBlock', d: 'Open-source ad and tracker blocker for Firefox and other browsers. This is the official project page, with install links for each browser.' },
+    // Entries that were named after a model version that has since been replaced. They are now
+    // listed by product, and say only what the product page showed on the day of the check.
+    'https://claude.ai': { n: 'Claude', d: "Anthropic's assistant for writing, analysis and code, on the web, desktop and phone.", l: 'Free plan with usage limits; needs an account' },
+    'https://chatgpt.com': { n: 'ChatGPT', d: "OpenAI's assistant for questions, writing and code. The basic chat opens without an account.", l: 'Images, file uploads and saved chats need a login' },
+    'https://gemini.google.com': { n: 'Gemini', d: "Google's assistant for questions, writing and images. The chat opens without signing in.", l: 'Sign in to keep your activity and use the rest' },
+    'https://chat.deepseek.com': { n: 'DeepSeek', d: 'Chat app from the lab behind the open-weight DeepSeek models, with a reasoning mode, web search and file reading.' },
+    'https://chat.qwen.ai': { n: 'Qwen Chat', d: "Alibaba's chat app for its Qwen models, both the open-weight and the proprietary ones." },
+    'https://runway.com': { n: 'Runway', d: 'AI video and image generation tools in the browser, aimed at film and marketing teams.' },
+    'https://pika.art': { n: 'Pika', d: 'Video, image and audio generation in one place, with its own models alongside ones from other labs, plus effects for existing clips.' },
+    'https://bfl.ai': { n: 'FLUX (Black Forest Labs)', d: 'The lab behind the FLUX image models, several of them open-weight. Try the current model on the site or use it through the API.', l: 'API use is paid' },
+    'https://replicate.com/black-forest-labs/flux-1.1-pro-ultra': { n: 'FLUX 1.1 Pro Ultra (Replicate)', d: "Run Black Forest Labs' FLUX 1.1 Pro Ultra image model in a browser playground or by API, with images up to 4 megapixels.", l: 'Priced per image' },
+    'https://hailuoai.video': { n: 'Hailuo AI (MiniMax)', d: "MiniMax's video and image generator: describe a scene or add reference photos and get a clip.", l: 'Sign in to generate; plans are paid' },
+    'https://firefly.adobe.com': { n: 'Adobe Firefly', d: "Adobe's generator for images, video and audio, with a choice of models." },
+    'https://aistudio.google.com': { d: "Google's playground for trying Gemini and other Google DeepMind models, building a quick app from a prompt, and getting an API key.", l: 'Free to try with a Google account; heavy use is billed' },
+    'https://wan.video': { n: 'Wan', d: "Alibaba's image and video generator, with open-weight versions of the model you can run yourself." },
+    'https://x.com/grok': { n: 'Grok on X', d: "xAI's assistant inside X: chat and image generation from the sidebar.", l: 'Needs an X account' },
+    'https://chat.mistral.ai': { n: 'Mistral Vibe', d: "Mistral's chat assistant, at the address that used to be Le Chat, built on its own models.", l: 'You accept the terms before the first message; an account keeps history' },
+    'https://diabrowser.com': { d: 'AI browser from The Browser Company, makers of Arc: ask about your open tabs and connected work apps, and get a morning brief.', l: 'Free download for macOS and Windows; needs an account' },
+    'https://deepmind.google/technologies/veo/veo-2': { u: 'https://deepmind.google/models/veo/', n: 'Veo (Google DeepMind)', d: "Google DeepMind's video generation model, with sound. This page shows what it can do and links to where to try it, in Gemini and Flow.", l: 'You use it through Gemini or Flow, not on this page' }
+  };
+  var REWRITE_NOV = {
+    'https://groq.com': 'Very fast hosted inference for open models such as Llama, on its own chips. Free API tier.',
+    'https://arena.ai': 'Blind side-by-side battles between chat models: vote on the better answer and see the live leaderboard.',
+    'https://kimi.com': "Moonshot's Kimi assistant, known for long context windows and agentic browsing.",
+    'https://www.together.ai': 'Hosted inference and fine-tuning for open-source models.',
+    'https://fireworks.ai': 'Hosted inference for open models such as Llama, Qwen and DeepSeek, with a playground to try them.',
+    'https://tensor.art': 'Free image generation with a community library of models and styles.',
+    'https://superhuman.com': 'Email client built for speed, with AI triage and drafted replies.',
+    'https://www.atlasobscura.com': 'Guide to unusual places around the world, written and updated by travelers.',
+    'https://www.audacityteam.org': 'Free, open-source audio editor for recording, cutting and mixing.',
+    'https://www.fast.ai': 'Free practical deep learning course that starts with working code and explains the theory afterwards.',
+    'https://www.grammarly.com': 'Writing assistant that checks grammar, spelling, tone and clarity wherever you type.',
+    'https://lmms.io': 'Free, open-source music production app for beats, melodies and full tracks. A desktop download.',
+    'https://www.opus.pro': 'Turns a long video into short clips for TikTok, Reels and Shorts, with captions.',
+    'https://pcsx2.net': 'PlayStation 2 emulator for Windows, macOS and Linux.',
+    'https://www.seriouseats.com': 'Recipes built on kitchen testing and food science, with the reasoning written out.',
+    'https://www.tradingview.com': 'Charting for stocks, forex and crypto, with community scripts on the free tier.',
+    'https://thewoksoflife.com': "A family's guide to Chinese home cooking, with step-by-step photos."
+  };
+
   REMOVE_OCT.forEach(function (u) { REMOVE.push(u); });
-  Object.keys(UPDATE_OCT).forEach(function (u) { UPDATE[u] = UPDATE_OCT[u]; });
+  REMOVE_NOV.forEach(function (u) { REMOVE.push(u); });
+  [UPDATE_OCT, UPDATE_NOV].forEach(function (pass) {
+    Object.keys(pass).forEach(function (u) { UPDATE[u] = Object.assign({}, UPDATE[u], pass[u]); });
+  });
+  Object.keys(REWRITE_NOV).forEach(function (u) { REWRITE[u] = REWRITE_NOV[u]; });
 
   var removeSet = new Set(REMOVE.map(key));
+  var latestRemovals = new Set(REMOVE_NOV.map(key));
   var updates = new Map(Object.keys(UPDATE).map(function (u) { return [key(u), UPDATE[u]]; }));
   var rewrites = new Map(Object.keys(REWRITE).map(function (u) { return [key(u), REWRITE[u]]; }));
   var accessFix = new Map(Object.keys(ACCESS_OCT).map(function (u) { return [key(u), ACCESS_OCT[u]]; }));
   var access = window.PWL_ACCESS || {};
-  var removed = 0, moved = 0, seen = new Set();
+  var removed = 0, removedLatest = 0, moved = 0, seen = new Set();
 
   DATA.forEach(function (cat) {
     if (!Array.isArray(cat.sites)) return;
     cat.sites = cat.sites.filter(function (site) {
-      var k = key(site.u);
-      if (removeSet.has(k)) { removed++; return false; }
-      if (!site.a && access[k]) site.a = access[k];
-      if (!site.a && accessFix.has(k)) site.a = accessFix.get(k);
-      if (rewrites.has(k)) site.d = rewrites.get(k);
-      var change = updates.get(k);
-      if (change) { Object.keys(change).forEach(function (f) { site[f] = change[f]; }); moved++; }
-      var nk = key(site.u);
-      if (seen.has(nk)) return false;
-      seen.add(nk);
+      var first = key(site.u); var k = first; var changed = false; var described = false;
+      // Follow moves to the end. A site moved in one pass can be moved again, or removed, in a
+      // later one, and the later list names it by the address it had at the time.
+      for (var hop = 0; hop < 6; hop++) {
+        if (removeSet.has(k)) { removed++; if (latestRemovals.has(k)) removedLatest++; return false; }
+        var change = updates.get(k);
+        if (!change) break;
+        Object.keys(change).forEach(function (f) { site[f] = change[f]; });
+        changed = true; if (change.d) described = true;
+        var next = key(site.u);
+        if (next === k) break;
+        k = next;
+      }
+      if (changed) moved++;
+      if (!site.a) site.a = access[first] || access[k] || accessFix.get(first) || accessFix.get(k) || '';
+      var rewrite = rewrites.get(k) || rewrites.get(first);
+      if (rewrite && !described) site.d = rewrite;
+      if (seen.has(k)) return false;
+      seen.add(k);
       return true;
     });
   });
+
+  // The page reads these instead of typing a date or a count anywhere.
+  window.PWL_AUDIT = { checked: CHECKED, removed: removedLatest };
 
   console.log('[catalog-audit] Removed ' + removed + ', updated ' + moved + ', access known for ' +
     DATA.reduce(function (n, c) { return n + c.sites.filter(function (s) { return s.a; }).length; }, 0) + ' sites');

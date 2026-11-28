@@ -295,5 +295,5 @@
     }
   ];
 
-  CATEGORIES.forEach(function (category) { DATA.push(category); });
+  CATEGORIES.forEach(function (category) { category.added = '2026-10-13'; DATA.push(category); });
 })();
